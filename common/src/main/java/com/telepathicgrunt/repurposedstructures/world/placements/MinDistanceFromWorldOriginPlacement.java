@@ -3,6 +3,7 @@ package com.telepathicgrunt.repurposedstructures.world.placements;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
@@ -17,6 +18,11 @@ public record MinDistanceFromWorldOriginPlacement(int minDistanceFromWorldOrigin
         if (blockPos.distManhattan(BlockPos.ZERO) > minDistanceFromWorldOrigin) {
             output.accept(blockPos);
         }
+    }
+
+    @Override
+    public InclusiveRange<Integer> modifyXzDomain(InclusiveRange<Integer> inputDomain) {
+        return inputDomain;
     }
 
     @Override

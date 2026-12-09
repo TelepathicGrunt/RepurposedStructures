@@ -74,7 +74,7 @@ public class MonumentStructure extends Structure {
             int validBiomeRange = this.biomeRadius.get();
             for (int curChunkX = chunkPos.x() - validBiomeRange; curChunkX <= chunkPos.x() + validBiomeRange; curChunkX++) {
                 for (int curChunkZ = chunkPos.z() - validBiomeRange; curChunkZ <= chunkPos.z() + validBiomeRange; curChunkZ++) {
-                    Holder<Biome> biome = context.biomeResolver().getNoiseBiome(QuartPos.fromSection(curChunkX), QuartPos.fromBlock(blockPos.getY()), QuartPos.fromSection(curChunkZ));
+                    Holder<Biome> biome = context.noiseBiomeResolver().getNoiseBiome(QuartPos.fromSection(curChunkX), QuartPos.fromBlock(blockPos.getY()), QuartPos.fromSection(curChunkZ));
                     if (!context.validBiome().test(biome)) {
                         return false;
                     }

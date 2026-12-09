@@ -12,6 +12,7 @@ import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElementType;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.CornerConstraint;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
@@ -25,11 +26,12 @@ public class LegacyOceanBottomSinglePoolElement extends SinglePoolElement {
                     .group(templateCodec(),
                             processorsCodec(),
                             projectionCodec(),
-                            overrideLiquidSettingsCodec())
+                            overrideLiquidSettingsCodec(),
+                            cornerConstraintCodec())
                     .apply(legacyOceanBottomSinglePoolElementInstance, LegacyOceanBottomSinglePoolElement::new));
 
-    protected LegacyOceanBottomSinglePoolElement(Either<Identifier, StructureTemplate> IdentifierStructureTemplateEither, Holder<StructureProcessorList> structureProcessorListHolder, StructureTemplatePool.Projection projection, Optional<LiquidSettings> liquidSettings) {
-        super(IdentifierStructureTemplateEither, structureProcessorListHolder, projection, liquidSettings);
+    protected LegacyOceanBottomSinglePoolElement(Either<Identifier, StructureTemplate> IdentifierStructureTemplateEither, Holder<StructureProcessorList> structureProcessorListHolder, StructureTemplatePool.Projection projection, Optional<LiquidSettings> liquidSettings, Optional<CornerConstraint> cornerConstraint) {
+        super(IdentifierStructureTemplateEither, structureProcessorListHolder, projection, liquidSettings, cornerConstraint);
     }
 
     @Override

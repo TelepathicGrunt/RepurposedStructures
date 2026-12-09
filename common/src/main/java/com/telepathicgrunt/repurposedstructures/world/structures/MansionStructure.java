@@ -76,7 +76,7 @@ public class MansionStructure extends Structure {
             int validBiomeRange = this.biomeRadius.get();
             for (int curChunkX = chunkPos.x() - validBiomeRange; curChunkX <= chunkPos.x() + validBiomeRange; curChunkX++) {
                 for (int curChunkZ = chunkPos.z() - validBiomeRange; curChunkZ <= chunkPos.z() + validBiomeRange; curChunkZ++) {
-                    Holder<Biome> biome = context.biomeResolver().getNoiseBiome(QuartPos.fromSection(curChunkX), QuartPos.fromBlock(blockPos.getY()), QuartPos.fromSection(curChunkZ));
+                    Holder<Biome> biome = context.noiseBiomeResolver().getNoiseBiome(QuartPos.fromSection(curChunkX), QuartPos.fromBlock(blockPos.getY()), QuartPos.fromSection(curChunkZ));
                     if (!context.validBiome().test(biome)) {
                         return false;
                     }
@@ -153,7 +153,7 @@ public class MansionStructure extends Structure {
 
     @Override
     public void afterPlace(WorldGenLevel level, StructureManager structureManager , ChunkGenerator chunkGenerator, RandomSource random, BoundingBox boundingBox, ChunkPos chunkPos, PiecesContainer piecesContainer) {
-        if (!piecesContainer.isEmpty() && piecesContainer.pieces().get(0) instanceof MansionStructurePiece mansionStructurePiece) {
+        if (!piecesContainer.pieces().isEmpty() && piecesContainer.pieces().get(0) instanceof MansionStructurePiece mansionStructurePiece) {
             BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos();
             BoundingBox box = piecesContainer.calculateBoundingBox();
             int structureBottomY = box.minY();

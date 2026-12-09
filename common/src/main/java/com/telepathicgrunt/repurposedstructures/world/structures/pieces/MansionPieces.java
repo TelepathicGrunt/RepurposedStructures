@@ -5,16 +5,15 @@ import com.mojang.datafixers.util.Pair;
 import com.telepathicgrunt.repurposedstructures.RepurposedStructures;
 import com.telepathicgrunt.repurposedstructures.mixins.structures.SinglePoolElementAccessor;
 import com.telepathicgrunt.repurposedstructures.mixins.structures.StructurePoolAccessor;
-import com.telepathicgrunt.repurposedstructures.utils.GeneralUtils;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.Pools;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.block.JigsawBlock;
@@ -39,7 +38,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 public class MansionPieces{
-    public static void createMansionLayout(RegistryAccess dynamicRegistryManager, StructureTemplateManager manager, BlockPos pos, Rotation rotation, List<StructurePiece> pieces, RandomSource random, String mansionType, LiquidSettings liquidSettings) {
+    public static void createMansionLayout(HolderGetter.Provider dynamicRegistryManager, StructureTemplateManager manager, BlockPos pos, Rotation rotation, List<StructurePiece> pieces, RandomSource random, String mansionType, LiquidSettings liquidSettings) {
         MansionParameters mansionParameters = new MansionParameters(random);
         LayoutGenerator layoutGenerator = new LayoutGenerator(manager, random, mansionType, liquidSettings);
         layoutGenerator.generate(dynamicRegistryManager, manager, random, pos, rotation, pieces, mansionParameters);
@@ -523,8 +522,8 @@ public class MansionPieces{
             this.liquidSettings = liquidSettings;
         }
 
-        public void generate(RegistryAccess dynamicRegistryManager, StructureTemplateManager manager, RandomSource random, BlockPos pos, Rotation rotation, List<StructurePiece> structurePieces, MansionParameters mansionParameters) {
-            Registry<StructureTemplatePool> poolRegistry = dynamicRegistryManager.lookupOrThrow(Registries.TEMPLATE_POOL);
+        public void generate(HolderGetter.Provider dynamicRegistryManager, StructureTemplateManager manager, RandomSource random, BlockPos pos, Rotation rotation, List<StructurePiece> structurePieces, MansionParameters mansionParameters) {
+            HolderGetter<StructureTemplatePool> poolRegistry = dynamicRegistryManager.lookupOrThrow(Registries.TEMPLATE_POOL);
             GenerationPiece generationPiece = new GenerationPiece();
             generationPiece.position = pos;
             generationPiece.rotation = rotation;
@@ -681,7 +680,7 @@ public class MansionPieces{
 
         }
 
-        private void addRoof(Registry<StructureTemplatePool> poolRegistry, List<StructurePiece> list, GenerationPiece generationPiece, FlagMatrix flagMatrix, Direction direction, int i, int j, int k, int l) {
+        private void addRoof(HolderGetter<StructureTemplatePool> poolRegistry, List<StructurePiece> list, GenerationPiece generationPiece, FlagMatrix flagMatrix, Direction direction, int i, int j, int k, int l) {
             int m = i;
             int n = j;
             Direction direction2 = direction;
@@ -709,7 +708,7 @@ public class MansionPieces{
 
         }
 
-        private void method_15055(Registry<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, BlockPos blockPos, Rotation rotation, FlagMatrix flagMatrix,  FlagMatrix flagMatrix2) {
+        private void method_15055(HolderGetter<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, BlockPos blockPos, Rotation rotation, FlagMatrix flagMatrix, FlagMatrix flagMatrix2) {
             int k;
             int l;
             BlockPos blockPos7;
@@ -865,18 +864,18 @@ public class MansionPieces{
 
         }
 
-        private void addEntrance(Registry<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, GenerationPiece generationPiece) {
+        private void addEntrance(HolderGetter<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, GenerationPiece generationPiece) {
             Direction direction = generationPiece.rotation.rotate(Direction.WEST);
             saveJigsawPiece(structurePieces, poolRegistry, manager, random, RepurposedStructures.MODID + ":mansions/" + this.mansionType + "/entrance", generationPiece.position.relative(direction, 9), generationPiece.rotation, Mirror.NONE);
             generationPiece.position = generationPiece.position.relative(generationPiece.rotation.rotate(Direction.SOUTH), 16);
         }
 
-        private void method_15052(Registry<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, GenerationPiece generationPiece) {
+        private void method_15052(HolderGetter<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, GenerationPiece generationPiece) {
             saveJigsawPiece(structurePieces, poolRegistry, manager, random, RepurposedStructures.MODID + ":mansions/" + this.mansionType + "/" + generationPiece.template, generationPiece.position.relative(generationPiece.rotation.rotate(Direction.EAST), 7), generationPiece.rotation, Mirror.NONE);
             generationPiece.position = generationPiece.position.relative(generationPiece.rotation.rotate(Direction.SOUTH), 8);
         }
 
-        private void method_15058(Registry<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, GenerationPiece generationPiece) {
+        private void method_15058(HolderGetter<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, GenerationPiece generationPiece) {
             generationPiece.position = generationPiece.position.relative(generationPiece.rotation.rotate(Direction.SOUTH), -1);
             saveJigsawPiece(structurePieces, poolRegistry, manager, random, RepurposedStructures.MODID + ":mansions/" + this.mansionType + "/wall_corner", generationPiece.position, generationPiece.rotation, Mirror.NONE);
             generationPiece.position = generationPiece.position.relative(generationPiece.rotation.rotate(Direction.SOUTH), -7);
@@ -890,7 +889,7 @@ public class MansionPieces{
             generationPiece.rotation = generationPiece.rotation.getRotated(Rotation.COUNTERCLOCKWISE_90);
         }
 
-        private void addSmallRoom(Registry<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, BlockPos blockPos, Rotation blockRotation, Direction direction, RoomCollection roomCollection) {
+        private void addSmallRoom(HolderGetter<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, BlockPos blockPos, Rotation blockRotation, Direction direction, RoomCollection roomCollection) {
             Rotation blockRotation2 = Rotation.NONE;
             String string = roomCollection.get1x1(this.random);
             if (direction != Direction.EAST) {
@@ -912,7 +911,7 @@ public class MansionPieces{
             saveJigsawPiece(structurePieces, poolRegistry, manager, random, string, blockPos3, blockRotation2, Mirror.NONE);
         }
 
-        private void addMediumRoom(Registry<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, BlockPos blockPos, Rotation blockRotation, Direction direction, Direction direction2, RoomCollection roomCollection, boolean staircase) {
+        private void addMediumRoom(HolderGetter<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, BlockPos blockPos, Rotation blockRotation, Direction direction, Direction direction2, RoomCollection roomCollection, boolean staircase) {
             BlockPos blockPos15;
             if (direction2 == Direction.EAST && direction == Direction.SOUTH) {
                 blockPos15 = blockPos.relative(blockRotation.rotate(Direction.EAST), 1);
@@ -968,7 +967,7 @@ public class MansionPieces{
 
         }
 
-        private void addBigRoom(Registry<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, BlockPos blockPos, Rotation blockRotation, Direction direction, Direction direction2, RoomCollection roomCollection) {
+        private void addBigRoom(HolderGetter<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, BlockPos blockPos, Rotation blockRotation, Direction direction, Direction direction2, RoomCollection roomCollection) {
             int i = 0;
             int j = 0;
             Rotation blockRotation2 = blockRotation;
@@ -1011,14 +1010,14 @@ public class MansionPieces{
             saveJigsawPiece(structurePieces, poolRegistry, manager, random, roomCollection.get2x2(this.random), blockPos2, blockRotation2, blockMirror);
         }
 
-        private void addBigSecretRoom(Registry<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, BlockPos blockPos, Rotation blockRotation, RoomCollection roomCollection) {
+        private void addBigSecretRoom(HolderGetter<StructureTemplatePool> poolRegistry, List<StructurePiece> structurePieces, BlockPos blockPos, Rotation blockRotation, RoomCollection roomCollection) {
             BlockPos blockPos2 = blockPos.relative(blockRotation.rotate(Direction.EAST), 1);
             saveJigsawPiece(structurePieces, poolRegistry, manager, random, roomCollection.get2x2Secret(this.random), blockPos2, blockRotation, Mirror.NONE);
         }
 
-        private void saveJigsawPiece(List<StructurePiece> structurePieces, Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager manager, RandomSource random, String poolPath, BlockPos blockPos, Rotation rotation, Mirror mirror) {
+        private void saveJigsawPiece(List<StructurePiece> structurePieces, HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager manager, RandomSource random, String poolPath, BlockPos blockPos, Rotation rotation, Mirror mirror) {
             Identifier poolRl = Identifier.tryParse(poolPath.toLowerCase(Locale.ROOT));
-            Optional<Holder.Reference<StructureTemplatePool>> pool = poolRegistry.get(poolRl);
+            Optional<Holder.Reference<StructureTemplatePool>> pool = poolRl == null ? Optional.empty() : poolRegistry.get(ResourceKey.create(Registries.TEMPLATE_POOL, poolRl));
             StructurePoolElement poolEntry;
 
             if(pool.isEmpty() || pool.get().value().size() == 0) {
@@ -1028,7 +1027,7 @@ public class MansionPieces{
             else {
                 poolEntry = pool.get().value().getRandomTemplate(this.random);
                 if(poolEntry instanceof SinglePoolElement) {
-                    poolEntry = new MirroringSingleJigsawPiece((SinglePoolElement) poolEntry, mirror, Optional.of(this.liquidSettings));
+                    poolEntry = new MirroringSingleJigsawPiece((SinglePoolElement) poolEntry, mirror, Optional.of(this.liquidSettings), Optional.empty());
                 }
             }
 
@@ -1047,7 +1046,7 @@ public class MansionPieces{
             structurePieces.add(mainPiece);
         }
 
-        private void spawnChildPieces(List<StructurePiece> structurePieces, Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager manager, RandomSource random, BlockPos blockPos, Rotation rotation, PoolElementStructurePiece mainPiece, Mirror mirror) {
+        private void spawnChildPieces(List<StructurePiece> structurePieces, HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager manager, RandomSource random, BlockPos blockPos, Rotation rotation, PoolElementStructurePiece mainPiece, Mirror mirror) {
             StructurePoolElement poolEntry = mainPiece.getElement();
             int pieceMinY = mainPiece.getBoundingBox().minY();
 
@@ -1068,16 +1067,16 @@ public class MansionPieces{
                 BlockPos jigsawBlockTargetPos = jigsawBlockPos.relative(direction);
 
                 // Get the jigsaw block's piece pool
-                Optional<StructureTemplatePool> poolOptional = poolRegistry.getOptional(jigsawBlock.pool());
+                Optional<Holder.Reference<StructureTemplatePool>> poolOptional = poolRegistry.get(jigsawBlock.pool());
 
                 // Only continue if we are using the jigsaw pattern registry and if it is not empty
-                if (!(poolOptional.isPresent() && (poolOptional.get().size() != 0 || Objects.equals(jigsawBlock.pool().identifier(), Pools.EMPTY.identifier())))) {
+                if (!(poolOptional.isPresent() && (poolOptional.get().value().size() != 0 || Objects.equals(jigsawBlock.pool().identifier(), Pools.EMPTY.identifier())))) {
                     RepurposedStructures.LOGGER.warn("Repurposed Structures: Empty or nonexistent pool: {} which is being called from {}", jigsawBlock.pool().identifier(), poolEntry instanceof SinglePoolElement ? ((SinglePoolElementAccessor) poolEntry).repurposedstructures$getTemplate().left().get() : "not a SinglePoolElement class");
                     continue;
                 }
 
                 // Get the jigsaw block's fallback pool (which is a part of the pool's JSON)
-                Holder<StructureTemplatePool> jigsawBlockFallback = poolOptional.get().getFallback();
+                Holder<StructureTemplatePool> jigsawBlockFallback = poolOptional.get().value().getFallback();
                 List<Pair<StructurePoolElement, Integer>> candidatePieces = new ArrayList<>(((StructurePoolAccessor)jigsawBlockFallback.value()).repurposedstructures$getRawTemplates());
                 int jigsawBlockRelativeY = jigsawBlockPos.getY() - pieceMinY;
                 int totalCount = candidatePieces.stream().mapToInt(Pair::getSecond).reduce(0, Integer::sum);
@@ -1135,7 +1134,7 @@ public class MansionPieces{
                             // Create new piece
                             PoolElementStructurePiece newPiece = new PoolElementStructurePiece(
                                     manager,
-                                    new MirroringSingleJigsawPiece((SinglePoolElement)candidatePiece, mirror, Optional.of(this.liquidSettings)),
+                                    new MirroringSingleJigsawPiece((SinglePoolElement)candidatePiece, mirror, Optional.of(this.liquidSettings), Optional.empty()),
                                     adjustedCandidateJigsawBlockRelativePos,
                                     groundLevelDelta,
                                     rotationJigsaw,

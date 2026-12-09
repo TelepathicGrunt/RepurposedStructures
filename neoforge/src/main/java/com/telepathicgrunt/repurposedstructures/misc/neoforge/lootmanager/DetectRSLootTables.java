@@ -5,7 +5,10 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.telepathicgrunt.repurposedstructures.RepurposedStructures;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.Validatable;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -30,5 +33,14 @@ public class DetectRSLootTables implements LootItemCondition {
     @Override
     public MapCodec<? extends LootItemCondition> codec() {
         return CODEC;
+    }
+
+    @Override
+    public @Nullable Boolean constantValue(ConstantConditionEvaluationContext constantConditionEvaluationContext) {
+        return null;
+    }
+
+    @Override
+    public void validate(ValidationContext validationContext) {
     }
 }

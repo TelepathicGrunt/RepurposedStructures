@@ -4,19 +4,22 @@ import com.google.common.collect.Maps;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.telepathicgrunt.repurposedstructures.RepurposedStructures;
 import com.telepathicgrunt.repurposedstructures.modinit.RSStructures;
 import com.telepathicgrunt.repurposedstructures.utils.GeneralUtils;
 import com.telepathicgrunt.repurposedstructures.world.structures.codecs.YRangeAllowance;
 import com.telepathicgrunt.repurposedstructures.world.structures.pieces.PieceLimitedJigsawManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.QuartPos;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.CheckerboardColumnBiomeSource;
 import net.minecraft.world.level.block.Blocks;
@@ -24,7 +27,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
+import net.minecraft.world.level.levelgen.NoiseColumn;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -38,14 +42,12 @@ import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalDouble;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class GenericJigsawStructure extends Structure {
 
@@ -136,7 +138,7 @@ public class GenericJigsawStructure extends Structure {
 
             for (int curChunkX = chunkPos.x() - validBiomeRange; curChunkX <= chunkPos.x() + validBiomeRange; curChunkX++) {
                 for (int curChunkZ = chunkPos.z() - validBiomeRange; curChunkZ <= chunkPos.z() + validBiomeRange; curChunkZ++) {
-                    Holder<Biome> biome = context.biomeResolver().getNoiseBiome(QuartPos.fromSection(curChunkX), sectionY, QuartPos.fromSection(curChunkZ));
+                    Holder<Biome> biome = context.noiseBiomeResolver().getNoiseBiome(QuartPos.fromSection(curChunkX), sectionY, QuartPos.fromSection(curChunkZ));
                     if (!context.validBiome().test(biome)) {
                         return false;
                     }
@@ -148,13 +150,16 @@ public class GenericJigsawStructure extends Structure {
             BlockPos centerOfChunk = chunkPos.getMiddleBlockPosition(0);
             ChunkGenerator chunkGenerator = context.chunkGenerator();
             NoiseColumn columnOfBlocks = chunkGenerator.getBaseColumn(centerOfChunk.getX(), centerOfChunk.getZ(), context.heightAccessor(), context.randomState());
-            BlockState topBlock = Blocks.AIR.defaultBlockState();
+            BlockState topBlock;
             for (int i = chunkGenerator.getMinY() + chunkGenerator.getGenDepth(); i > chunkGenerator.getMinY(); i--) {
                 topBlock = columnOfBlocks.getBlock(i);
-            }
 
-            if(!topBlock.getFluidState().isEmpty()) {
-                return false;
+                if (topBlock == NoiseColumn.SOLID) {
+                    break;
+                }
+                else if (!topBlock.getFluidState().isEmpty()) {
+                    return false;
+                }
             }
         }
 
@@ -193,7 +198,7 @@ public class GenericJigsawStructure extends Structure {
 
     @Override
     public Optional<Structure.GenerationStub> findGenerationPoint(Structure.GenerationContext context) {
-        int offsetY = this.startHeight.sample(context.random(), new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor()));
+        int offsetY = this.startHeight.sample(context.random(), VerticalAnchor.Context.from(context.chunkGenerator(), context.heightAccessor()));
         BlockPos blockpos = new BlockPos(context.chunkPos().getMinBlockX(), offsetY, context.chunkPos().getMinBlockZ());
 
         if (!extraSpawningChecks(context, blockpos)) {
@@ -215,11 +220,12 @@ public class GenericJigsawStructure extends Structure {
 
         int finalTopClipOff = topClipOff;
         int finalBottomClipOff = bottomClipOff;
+        HolderGetter<Structure> registry = context.registryAccess().lookupOrThrow(Registries.STRUCTURE);
         return PieceLimitedJigsawManager.assembleJigsawStructure(
                 context,
                 this.startPool,
                 this.size,
-                context.registryAccess().lookupOrThrow(Registries.STRUCTURE).getKey(this),
+                registry instanceof MappedRegistry<Structure> mappedRegistry ? mappedRegistry.getKey(this) : Identifier.fromNamespaceAndPath(RepurposedStructures.MODID, "unknown"),
                 blockpos,
                 this.useBoundingBoxHack,
                 this.projectStartToHeightmap,

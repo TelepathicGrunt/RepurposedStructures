@@ -7,10 +7,10 @@ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.block.Rotation;
@@ -30,8 +30,8 @@ public class MonumentPieces {
     private MonumentPieces() {
     }
 
-    public static List<StructurePiece> createMonumentBuilding(RegistryAccess registryAccess, StructureTemplateManager StructureTemplateManager, RandomSource random, int x, int y, int z, String monumentType, LiquidSettings liquidSettings) {
-        Registry<StructureTemplatePool> poolRegistry = registryAccess.lookupOrThrow(Registries.TEMPLATE_POOL);
+    public static List<StructurePiece> createMonumentBuilding(HolderGetter.Provider registryAccess, StructureTemplateManager StructureTemplateManager, RandomSource random, int x, int y, int z, String monumentType, LiquidSettings liquidSettings) {
+        HolderGetter<StructureTemplatePool> poolRegistry = registryAccess.lookupOrThrow(Registries.TEMPLATE_POOL);
         List<StructurePiece> pieces = new ArrayList<>();
         MonumentBuilding mainBuilding = new MonumentPieces.MonumentBuilding(poolRegistry, StructureTemplateManager, random, monumentType, liquidSettings);
         mainBuilding.addMainBody(pieces, poolRegistry, StructureTemplateManager, random, Rotation.NONE, monumentType, liquidSettings);
@@ -40,9 +40,9 @@ public class MonumentPieces {
         return pieces;
     }
 
-    private static StructurePiece getJigsawPiece(Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager structureTemplateManager, String poolPath, BlockPos blockPos, Rotation rotation, RandomSource random, String type, LiquidSettings liquidSettings) {
+    private static StructurePiece getJigsawPiece(HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager structureTemplateManager, String poolPath, BlockPos blockPos, Rotation rotation, RandomSource random, String type, LiquidSettings liquidSettings) {
         Identifier poolRl = Identifier.tryParse(poolPath.toLowerCase(Locale.ROOT));
-        Optional<Holder.Reference<StructureTemplatePool>> pool = poolRegistry.get(poolRl);
+        Optional<Holder.Reference<StructureTemplatePool>> pool = poolRl == null ? Optional.empty() : poolRegistry.get(ResourceKey.create(Registries.TEMPLATE_POOL, poolRl));
         StructurePoolElement poolEntry;
 
         if(pool.isEmpty() || pool.get().value().size() == 0) {
@@ -87,7 +87,7 @@ public class MonumentPieces {
         private RoomGraph coreRoom;
         protected final List<StructurePiece> childPieces = Lists.newArrayList();
 
-        public MonumentBuilding(Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public MonumentBuilding(HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, RandomSource random, String type, LiquidSettings liquidSettings) {
             super(null);
 
             List<RoomGraph> graphList = this.generateRoomGraph(random);
@@ -133,7 +133,7 @@ public class MonumentPieces {
             }
         }
 
-        public void addMainBody(List<StructurePiece> pieces, Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, RandomSource random, Rotation rotation, String type, LiquidSettings liquidSettings) {
+        public void addMainBody(List<StructurePiece> pieces, HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, RandomSource random, Rotation rotation, String type, LiquidSettings liquidSettings) {
             pieces.add(getJigsawPiece(poolRegistry, StructureTemplateManager, RepurposedStructures.MODID + ":monuments/"+type+"/body/ne_corner", new BlockPos(29, 0, 0), rotation, random, type, liquidSettings));
             pieces.add(getJigsawPiece(poolRegistry, StructureTemplateManager, RepurposedStructures.MODID + ":monuments/"+type+"/body/nw_corner", new BlockPos(0, 0, 0), rotation, random, type, liquidSettings));
             pieces.add(getJigsawPiece(poolRegistry, StructureTemplateManager, RepurposedStructures.MODID + ":monuments/"+type+"/body/se_corner", new BlockPos(29, 0, 29), rotation, random, type, liquidSettings));
@@ -255,9 +255,9 @@ public class MonumentPieces {
     interface MonumentRoomFitter {
         boolean fits(RoomGraph roomGraph);
 
-        StructurePiece create(Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings);
+        StructurePiece create(HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings);
 
-        void createOpenings(List<StructurePiece> childPieces, Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings);
+        void createOpenings(List<StructurePiece> childPieces, HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings);
     }
 
     static class FitDoubleXRoom implements MonumentPieces.MonumentRoomFitter {
@@ -267,14 +267,14 @@ public class MonumentPieces {
         }
 
         @Override
-        public StructurePiece create(Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public StructurePiece create(HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             roomGraph.claimed = true;
             roomGraph.connections[Direction.EAST.get3DDataValue()].claimed = true;
             return getJigsawPiece(poolRegistry, StructureTemplateManager, RepurposedStructures.MODID + ":monuments/"+type+"/rooms/double_x", getRoomPosition(roomGraph, 1), rotation, random, type, liquidSettings);
         }
 
         @Override
-        public void createOpenings(List<StructurePiece> childPieces, Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public void createOpenings(List<StructurePiece> childPieces, HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             for (Direction direction : Direction.Plane.HORIZONTAL) {
                 if (direction != Direction.EAST) {
                     if (roomGraph.hasOpening[direction.get3DDataValue()]) {
@@ -338,7 +338,7 @@ public class MonumentPieces {
         }
 
         @Override
-        public StructurePiece create(Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public StructurePiece create(HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             roomGraph.claimed = true;
             roomGraph.connections[Direction.EAST.get3DDataValue()].claimed = true;
             roomGraph.connections[Direction.UP.get3DDataValue()].claimed = true;
@@ -347,7 +347,7 @@ public class MonumentPieces {
         }
 
         @Override
-        public void createOpenings(List<StructurePiece> childPieces, Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public void createOpenings(List<StructurePiece> childPieces, HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             for (Direction direction : Direction.Plane.HORIZONTAL) {
                 if (direction != Direction.EAST) {
                     if (roomGraph.hasOpening[direction.get3DDataValue()]) {
@@ -439,14 +439,14 @@ public class MonumentPieces {
         }
 
         @Override
-        public StructurePiece create(Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public StructurePiece create(HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             roomGraph.claimed = true;
             roomGraph.connections[Direction.UP.get3DDataValue()].claimed = true;
             return getJigsawPiece(poolRegistry, StructureTemplateManager, RepurposedStructures.MODID + ":monuments/"+type+"/rooms/double_y", getRoomPosition(roomGraph, 1), rotation, random, type, liquidSettings);
         }
 
         @Override
-        public void createOpenings(List<StructurePiece> childPieces, Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public void createOpenings(List<StructurePiece> childPieces, HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             for (Direction direction : Direction.Plane.HORIZONTAL) {
                 if (roomGraph.hasOpening[direction.get3DDataValue()]) {
                     Rotation rotation = getOpeningRotationFull(direction);
@@ -509,7 +509,7 @@ public class MonumentPieces {
         }
 
         @Override
-        public StructurePiece create(Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public StructurePiece create(HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             roomGraph.claimed = true;
             roomGraph.connections[Direction.NORTH.get3DDataValue()].claimed = true;
             roomGraph.connections[Direction.UP.get3DDataValue()].claimed = true;
@@ -518,7 +518,7 @@ public class MonumentPieces {
         }
 
         @Override
-        public void createOpenings(List<StructurePiece> childPieces, Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public void createOpenings(List<StructurePiece> childPieces, HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             for (Direction direction : Direction.Plane.HORIZONTAL) {
                 if (direction != Direction.NORTH) {
                     if (roomGraph.hasOpening[direction.get3DDataValue()]) {
@@ -607,7 +607,7 @@ public class MonumentPieces {
         }
 
         @Override
-        public StructurePiece create(Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public StructurePiece create(HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             RoomGraph roomGraph1 = roomGraph;
             if (!roomGraph.hasOpening[Direction.NORTH.get3DDataValue()] || roomGraph.connections[Direction.NORTH.get3DDataValue()].claimed) {
                 roomGraph1 = roomGraph.connections[Direction.SOUTH.get3DDataValue()];
@@ -619,7 +619,7 @@ public class MonumentPieces {
         }
 
         @Override
-        public void createOpenings(List<StructurePiece> childPieces, Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public void createOpenings(List<StructurePiece> childPieces, HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             for (Direction direction : Direction.Plane.HORIZONTAL) {
                 if (direction != Direction.NORTH) {
                     if (roomGraph.hasOpening[direction.get3DDataValue()]) {
@@ -674,13 +674,13 @@ public class MonumentPieces {
         }
 
         @Override
-        public StructurePiece create(Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public StructurePiece create(HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             roomGraph.claimed = true;
             return getJigsawPiece(poolRegistry, StructureTemplateManager, RepurposedStructures.MODID + ":monuments/"+type+"/rooms/simple", getRoomPosition(roomGraph, 1), rotation, random, type, liquidSettings);
         }
 
         @Override
-        public void createOpenings(List<StructurePiece> childPieces, Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public void createOpenings(List<StructurePiece> childPieces, HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             for (Direction direction : Direction.Plane.HORIZONTAL) {
                 if (roomGraph.hasOpening[direction.get3DDataValue()]) {
                     Rotation rotation = getOpeningRotationFull(direction);
@@ -720,13 +720,13 @@ public class MonumentPieces {
         }
 
         @Override
-        public StructurePiece create(Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public StructurePiece create(HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             roomGraph.claimed = true;
             return getJigsawPiece(poolRegistry, StructureTemplateManager, RepurposedStructures.MODID + ":monuments/"+type+"/rooms/simple_pillar", getRoomPosition(roomGraph, 1), rotation, random, type, liquidSettings);
         }
 
         @Override
-        public void createOpenings(List<StructurePiece> childPieces, Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public void createOpenings(List<StructurePiece> childPieces, HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             for (Direction direction : Direction.Plane.HORIZONTAL) {
                 if (roomGraph.hasOpening[direction.get3DDataValue()]) {
                     Rotation rotation = getOpeningRotationFull(direction);
@@ -755,13 +755,13 @@ public class MonumentPieces {
         }
 
         @Override
-        public StructurePiece create(Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
+        public StructurePiece create(HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation rotation, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {
             roomGraph.claimed = true;
             return getJigsawPiece(poolRegistry, StructureTemplateManager, RepurposedStructures.MODID + ":monuments/"+type+"/rooms/simple_top", getRoomPosition(roomGraph, 1), rotation, random, type, liquidSettings);
         }
 
         @Override
-        public void createOpenings(List<StructurePiece> childPieces, Registry<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {}
+        public void createOpenings(List<StructurePiece> childPieces, HolderGetter<StructureTemplatePool> poolRegistry, StructureTemplateManager StructureTemplateManager, Rotation none, RoomGraph roomGraph, RandomSource random, String type, LiquidSettings liquidSettings) {}
     }
 
     protected abstract static class MonumentPiece {

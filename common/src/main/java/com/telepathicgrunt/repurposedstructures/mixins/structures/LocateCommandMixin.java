@@ -7,7 +7,7 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.datafixers.util.Pair;
 import com.telepathicgrunt.repurposedstructures.modinit.RSTags;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.arguments.ResourceOrTagKeyArgument;
+import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -35,14 +35,14 @@ public class LocateCommandMixin {
      * @author - TelepathicGrunt
      */
     @Inject(
-            method = "locateStructure(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/commands/arguments/ResourceOrTagKeyArgument$Result;)I",
+            method = "locateStructure(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/commands/arguments/ResourceOrTagArgument$Result;)I",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/ChunkGenerator;findNearestMapStructure(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/HolderSet;Lnet/minecraft/core/BlockPos;IZ)Lcom/mojang/datafixers/util/Pair;", ordinal = 0),
             locals = LocalCapture.CAPTURE_FAILSOFT,
             cancellable = true,
             require = 0
     )
     private static void repurposedstructures_increaseLocateRadius(CommandSourceStack commandSourceStack,
-                                                                  ResourceOrTagKeyArgument.Result<Structure> result,
+                                                                  ResourceOrTagArgument.Result<Structure> result,
                                                                   CallbackInfoReturnable<Integer> cir,
                                                                   @Local(name = "target") HolderSet<Structure> holderSet,
                                                                   @Local(name = "sourcePos") BlockPos blockPos,

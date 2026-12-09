@@ -23,6 +23,7 @@ import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElementType;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.CornerConstraint;
 import net.minecraft.world.level.levelgen.structure.templatesystem.JigsawReplacementProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
@@ -41,7 +42,8 @@ public class MirroringSingleJigsawPiece extends SinglePoolElement {
                     processorsCodec(),
                     projectionCodec(),
                     mirrorCodec(),
-                    overrideLiquidSettingsCodec())
+                    overrideLiquidSettingsCodec(),
+                    cornerConstraintCodec())
             .apply(jigsawPieceInstance, MirroringSingleJigsawPiece::new));
 
     protected static <E extends MirroringSingleJigsawPiece> RecordCodecBuilder<E, Mirror> mirrorCodec() {
@@ -52,17 +54,17 @@ public class MirroringSingleJigsawPiece extends SinglePoolElement {
 
     protected final Mirror mirror;
 
-    public MirroringSingleJigsawPiece(SinglePoolElement singleJigsawPiece, Mirror mirror, Optional<LiquidSettings> liquidSettings) {
-        this(((SinglePoolElementAccessor)singleJigsawPiece).repurposedstructures$getTemplate(), ((SinglePoolElementAccessor)singleJigsawPiece).repurposedstructures$getProcessors(), singleJigsawPiece.getProjection(), mirror, liquidSettings);
+    public MirroringSingleJigsawPiece(SinglePoolElement singleJigsawPiece, Mirror mirror, Optional<LiquidSettings> liquidSettings, Optional<CornerConstraint> cornerConstraint) {
+        this(((SinglePoolElementAccessor)singleJigsawPiece).repurposedstructures$getTemplate(), ((SinglePoolElementAccessor)singleJigsawPiece).repurposedstructures$getProcessors(), singleJigsawPiece.getProjection(), mirror, liquidSettings, cornerConstraint);
     }
 
-    protected MirroringSingleJigsawPiece(Either<Identifier, StructureTemplate> locationTemplateEither, Holder<StructureProcessorList> processorListSupplier, StructureTemplatePool.Projection placementBehaviour, Mirror mirror, Optional<LiquidSettings> liquidSettings) {
-        super(locationTemplateEither, processorListSupplier, placementBehaviour, liquidSettings);
+    protected MirroringSingleJigsawPiece(Either<Identifier, StructureTemplate> locationTemplateEither, Holder<StructureProcessorList> processorListSupplier, StructureTemplatePool.Projection placementBehaviour, Mirror mirror, Optional<LiquidSettings> liquidSettings, Optional<CornerConstraint> cornerConstraint) {
+        super(locationTemplateEither, processorListSupplier, placementBehaviour, liquidSettings, cornerConstraint);
         this.mirror = mirror;
     }
 
     private StructureTemplate getTemplate(StructureTemplateManager templateManager) {
-        return this.template.map(templateManager::getOrCreate, Function.identity());
+        return this.template.map(templateManager::getOrEmpty, Function.identity());
     }
 
     @Override

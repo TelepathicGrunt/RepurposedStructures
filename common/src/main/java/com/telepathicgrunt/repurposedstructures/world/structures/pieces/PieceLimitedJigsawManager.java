@@ -12,11 +12,14 @@ import com.telepathicgrunt.repurposedstructures.world.structures.GenericJigsawSt
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.Pools;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.JigsawBlock;
@@ -56,6 +59,7 @@ import java.util.function.BiConsumer;
  * Source: https://github.com/yungnickyoung/YUNGs-Better-Strongholds/blob/fabric-1.16/src/main/java/com/yungnickyoung/minecraft/betterstrongholds/world/jigsaw/JigsawManager.java
  */
 public class PieceLimitedJigsawManager {
+    private static final ResourceKey<StructureTemplatePool> EMPTY_POOL_KEY = ResourceKey.create(Registries.TEMPLATE_POOL, Identifier.fromNamespaceAndPath("minecraft", "empty"));
 
     // Record for entries
     public record Entry(PoolElementStructurePiece piece, MutableObject<BoxOctree> boxOctreeMutableObject, int topYLimit, int depth) { }
@@ -77,7 +81,7 @@ public class PieceLimitedJigsawManager {
             BiConsumer<StructurePiecesBuilder, List<PoolElementStructurePiece>> structureBoundsAdjuster
     ) {
         // Get jigsaw pool registry
-        Registry<StructureTemplatePool> jigsawPoolRegistry = context.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL);
+        HolderGetter<StructureTemplatePool> jigsawPoolRegistry = context.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL);
 
         // Get a random orientation for the starting piece
         WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0L));
@@ -123,7 +127,7 @@ public class PieceLimitedJigsawManager {
 
         int yAdjustment = pieceBoundingBox.minY() + startPiece.getGroundLevelDelta();
         startPiece.move(0, pieceCenterY - yAdjustment, 0);
-        if (!context.validBiome().test(context.biomeResolver().getNoiseBiome(QuartPos.fromBlock(pieceCenterX), QuartPos.fromBlock(pieceCenterY), QuartPos.fromBlock(pieceCenterZ)))) {
+        if (!context.validBiome().test(context.noiseBiomeResolver().getNoiseBiome(QuartPos.fromBlock(pieceCenterX), QuartPos.fromBlock(pieceCenterY), QuartPos.fromBlock(pieceCenterZ)))) {
             return Optional.empty();
         }
 
@@ -146,7 +150,9 @@ public class PieceLimitedJigsawManager {
                                       Please report the issue to Repurposed Structures's dev with latest.log file if the structure is not cut off by world min/max y build thresholds.
                                             
                                     """,
-                            jigsawPoolRegistry.getKey(startPool), Arrays.toString(currentPieceCounter.entrySet().stream().filter(entry -> entry.getValue() > 0).toArray()), new BlockPos(pieceCenterX, pieceCenterY, pieceCenterZ));
+                            jigsawPoolRegistry instanceof MappedRegistry<StructureTemplatePool> mappedRegistry ? mappedRegistry.getKey(startPool) : Identifier.fromNamespaceAndPath(RepurposedStructures.MODID, "unknown"),
+                            Arrays.toString(currentPieceCounter.entrySet().stream().filter(entry -> entry.getValue() > 0).toArray()),
+                            new BlockPos(pieceCenterX, pieceCenterY, pieceCenterZ));
                     break;
                 }
 
@@ -231,7 +237,7 @@ public class PieceLimitedJigsawManager {
 
 
     public static final class Assembler {
-        private final Registry<StructureTemplatePool> poolRegistry;
+        private final HolderGetter<StructureTemplatePool> poolRegistry;
         private final int maxDepth;
         private final Structure.GenerationContext context;
         private final List<? super PoolElementStructurePiece> structurePieces;
@@ -246,7 +252,7 @@ public class PieceLimitedJigsawManager {
         private final LiquidSettings liquidSettings;
 
         public Assembler(Identifier structureID,
-                         Registry<StructureTemplatePool> poolRegistry,
+                         HolderGetter<StructureTemplatePool> poolRegistry,
                          int maxDepth,
                          Structure.GenerationContext context,
                          List<? super PoolElementStructurePiece> structurePieces,
@@ -302,16 +308,16 @@ public class PieceLimitedJigsawManager {
                 BlockPos jigsawBlockTargetPos = jigsawBlockPos.relative(direction);
 
                 // Get the jigsaw block's piece pool
-                Optional<StructureTemplatePool> poolOptional = this.poolRegistry.getOptional(jigsawBlock.pool());
+                Optional<Holder.Reference<StructureTemplatePool>> poolOptional = this.poolRegistry.get(jigsawBlock.pool());
 
                 // Only continue if we are using the jigsaw pattern registry and if it is not empty
-                if (!(poolOptional.isPresent() && (poolOptional.get().size() != 0 || Objects.equals(jigsawBlock.pool().identifier(), Pools.EMPTY.identifier())))) {
+                if (!(poolOptional.isPresent() && (poolOptional.get().value().size() != 0 || Objects.equals(jigsawBlock.pool().identifier(), Pools.EMPTY.identifier())))) {
                     RepurposedStructures.LOGGER.warn("Repurposed Structures: Empty or nonexistent pool: {} which is being called from {}", jigsawBlock.pool(), pieceBlueprint instanceof SinglePoolElement ? ((SinglePoolElementAccessor) pieceBlueprint).repurposedstructures$getTemplate().left().get() : "not a SinglePoolElement class");
                     continue;
                 }
 
                 // Get the jigsaw block's fallback pool (which is a part of the pool's JSON)
-                Holder<StructureTemplatePool> jigsawBlockFallback = poolOptional.get().getFallback();
+                Holder<StructureTemplatePool> jigsawBlockFallback = poolOptional.get().value().getFallback();
 
                 // Adjustments for if the target block position is inside the current piece
                 boolean isTargetInsideCurrentPiece = pieceBoundingBox.isInside(jigsawBlockTargetPos);
@@ -331,14 +337,14 @@ public class PieceLimitedJigsawManager {
 
                 // Process the pool pieces, randomly choosing different pieces from the pool to spawn
                 if (depth != this.maxDepth) {
-                    StructurePoolElement generatedPiece = this.processList(new ArrayList<>(((StructurePoolAccessor)poolOptional.get()).repurposedstructures$getRawTemplates()), doBoundaryAdjustments, jigsawBlock, jigsawBlockTargetPos, pieceMinY, jigsawBlockPos, octreeToUse, piece, depth, targetPieceBoundsTop, heightLimitView, false);
+                    StructurePoolElement generatedPiece = this.processList(new ArrayList<>(((StructurePoolAccessor)poolOptional.get().value()).repurposedstructures$getRawTemplates()), doBoundaryAdjustments, jigsawBlock, jigsawBlockTargetPos, pieceMinY, jigsawBlockPos, octreeToUse, piece, depth, targetPieceBoundsTop, heightLimitView, false);
                     if (generatedPiece != null) continue; // Stop here since we've already generated the piece
                 }
 
                 // Process the fallback pieces in the event none of the pool pieces work
                 boolean ignoreBounds = false;
                 if(poolsThatIgnoreBounds != null) {
-                    Identifier fallBackPoolRL = poolRegistry.getKey(jigsawBlockFallback.value());
+                    Identifier fallBackPoolRL = jigsawBlockFallback.unwrapKey().orElse(EMPTY_POOL_KEY).identifier();
                     ignoreBounds = poolsThatIgnoreBounds.contains(fallBackPoolRL);
                 }
                 this.processList(new ArrayList<>(((StructurePoolAccessor)jigsawBlockFallback.value()).repurposedstructures$getRawTemplates()), doBoundaryAdjustments, jigsawBlock, jigsawBlockTargetPos, pieceMinY, jigsawBlockPos, octreeToUse, piece, depth, targetPieceBoundsTop, heightLimitView, ignoreBounds);
@@ -464,12 +470,12 @@ public class PieceLimitedJigsawManager {
                                 return 0;
                             }
                             else {
-                                Optional<StructureTemplatePool> candidateTargetPoolOptional = this.poolRegistry.getOptional(pieceCandidateJigsawBlock.pool());
+                                Optional<Holder.Reference<StructureTemplatePool>> candidateTargetPoolOptional = this.poolRegistry.get(pieceCandidateJigsawBlock.pool());
                                 if (candidateTargetPoolOptional.isEmpty()) {
                                     RepurposedStructures.LOGGER.warn("Repurposed Structures: Non-existent child pool attempted to be spawned: {} which is being called from {}. Let Repurposed Structures dev (TelepathicGrunt) know about this log entry.", pieceCandidateJigsawBlock.pool(), candidatePiece instanceof SinglePoolElement ? ((SinglePoolElementAccessor) candidatePiece).repurposedstructures$getTemplate().left().get() : "not a SinglePoolElement class");
                                 }
-                                int tallestCandidateTargetFallbackPieceHeight = candidateTargetPoolOptional.map((c) -> c.getFallback().value().getMaxSize(context.structureTemplateManager())).orElse(0);
-                                int tallestCandidateTargetPoolPieceHeight = candidateTargetPoolOptional.map((c) -> c.getMaxSize(context.structureTemplateManager())).orElse(0);
+                                int tallestCandidateTargetFallbackPieceHeight = candidateTargetPoolOptional.map((c) -> c.value().getFallback().value().getMaxSize(context.structureTemplateManager())).orElse(0);
+                                int tallestCandidateTargetPoolPieceHeight = candidateTargetPoolOptional.map((c) -> c.value().getMaxSize(context.structureTemplateManager())).orElse(0);
                                 return Math.max(tallestCandidateTargetPoolPieceHeight, tallestCandidateTargetFallbackPieceHeight);
                             }
                         }).max().orElse(0);

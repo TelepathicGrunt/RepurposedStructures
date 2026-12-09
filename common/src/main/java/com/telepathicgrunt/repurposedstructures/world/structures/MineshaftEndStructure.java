@@ -3,6 +3,7 @@ package com.telepathicgrunt.repurposedstructures.world.structures;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.telepathicgrunt.repurposedstructures.RepurposedStructures;
 import com.telepathicgrunt.repurposedstructures.modinit.RSStructures;
 import com.telepathicgrunt.repurposedstructures.utils.GeneralUtils;
 import com.telepathicgrunt.repurposedstructures.world.structures.codecs.YRangeAllowance;
@@ -10,13 +11,17 @@ import com.telepathicgrunt.repurposedstructures.world.structures.pieces.PieceLim
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.MappedRegistry;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
@@ -182,11 +187,12 @@ public class MineshaftEndStructure extends Structure {
         }
 
         int finalMaxY = maxY;
+        HolderGetter<Structure> registry = context.registryAccess().lookupOrThrow(Registries.STRUCTURE);
         return PieceLimitedJigsawManager.assembleJigsawStructure(
                 context,
                 this.startPool,
                 this.size,
-                context.registryAccess().lookupOrThrow(Registries.STRUCTURE).getKey(this),
+                registry instanceof MappedRegistry<Structure> mappedRegistry ? mappedRegistry.getKey(this) : Identifier.fromNamespaceAndPath(RepurposedStructures.MODID, "unknown"),
                 blockpos,
                 false,
                 Optional.empty(),

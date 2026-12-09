@@ -4,7 +4,6 @@ import com.google.common.collect.Maps;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.telepathicgrunt.repurposedstructures.modinit.RSPredicates;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
@@ -12,12 +11,11 @@ import net.minecraft.util.Util;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
-import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTestType;
 
 import java.util.Locale;
 import java.util.Map;
 
-public class MatterPhaseRuleTest extends RuleTest {
+public class MatterPhaseRuleTest implements RuleTest {
     public static final MapCodec<MatterPhaseRuleTest> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
             StringRepresentable.fromEnum(MATTER_PHASE::values).fieldOf("phase_to_test_for").stable().forGetter((ruletest) -> ruletest.phaseToTestFor),
             Codec.BOOL.fieldOf("invert_condition").orElse(false).forGetter((ruletest) -> ruletest.invertCondition))
@@ -61,8 +59,8 @@ public class MatterPhaseRuleTest extends RuleTest {
     }
 
     @Override
-    protected RuleTestType<?> getType() {
-        return RSPredicates.MATTER_PHASE_RULE_TEST.get();
+    public MapCodec<? extends RuleTest> codec() {
+        return CODEC;
     }
 
     public enum MATTER_PHASE implements StringRepresentable {
