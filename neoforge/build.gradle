@@ -103,7 +103,8 @@ neoForge {
 
         client {
             client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            //systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty('terminal.ansi', 'true')
 
             if (project.hasProperty('mc_uuid')) {
                 programArguments.add("--uuid=${project.findProperty('mc_uuid')}")
@@ -120,6 +121,7 @@ neoForge {
 
         server {
             server()
+            systemProperty('terminal.ansi', 'true')
             programArguments.add('--nogui')
         }
 
