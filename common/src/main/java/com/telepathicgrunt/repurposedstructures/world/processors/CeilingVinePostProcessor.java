@@ -45,17 +45,18 @@ public class CeilingVinePostProcessor implements StructureProcessor {
     public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos targetPosition, BlockPos referencePos, BlockPos templateRelativePos, StructureTemplate.StructureBlockInfo structureBlockInfoWorld, StructurePlaceSettings structurePlacementData) {
         // Place vines only in air space
         if (structureBlockInfoWorld.state().isAir()) {
+            RandomSource random = structurePlacementData.getRandom(structureBlockInfoWorld.pos());
+            if (random.nextFloat() >= probability) {
+                return structureBlockInfoWorld;
+            }
 
-            RandomSource random = new WorldgenRandom(new LegacyRandomSource(0L));
             random.setSeed(structureBlockInfoWorld.pos().asLong() * structureBlockInfoWorld.pos().getY());
             ChunkAccess centerChunk = level.getChunk(structureBlockInfoWorld.pos());
             BlockState centerState = centerChunk.getBlockState(structureBlockInfoWorld.pos());
             BlockPos abovePos = structureBlockInfoWorld.pos().above();
             BlockState aboveState = centerChunk.getBlockState(abovePos);
 
-            if(random.nextFloat() < probability &&
-                centerState.isAir() &&
-                Block.isFaceFull(aboveState.getCollisionShape(level, abovePos), Direction.DOWN)) {
+            if (centerState.isAir() && Block.isFaceFull(aboveState.getCollisionShape(level, abovePos), Direction.DOWN)) {
 
                 BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
                 List<Direction> shuffledDirectionList = Direction.Plane.HORIZONTAL.stream().collect(Collectors.toList());

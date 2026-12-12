@@ -34,9 +34,13 @@ public class WallVinePostProcessor implements StructureProcessor {
         // Place vines only in air space
         if (structureBlockInfoWorld.state().isAir()) {
             RandomSource random = structurePlacementData.getRandom(structureBlockInfoWorld.pos());
+            if (random.nextFloat() >= probability) {
+                return structureBlockInfoWorld;
+            }
+
             ChunkAccess centerChunk = level.getChunk(structureBlockInfoWorld.pos());
             BlockState centerState = centerChunk.getBlockState(structureBlockInfoWorld.pos());
-            if(random.nextFloat() < probability && centerState.isAir()) {
+            if (centerState.isAir()) {
 
                 BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
                 for(Direction facing : Direction.Plane.HORIZONTAL) {

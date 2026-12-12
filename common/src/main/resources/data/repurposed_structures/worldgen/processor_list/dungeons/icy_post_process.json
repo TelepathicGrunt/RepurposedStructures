@@ -2,8 +2,8 @@
   "processors": [
     {
       "processor_type": "repurposed_structures:icicle_post_processor",
-      "probability": 0.25,
-      "maxLength": 2
+      "probability": 0.35,
+      "maxLength": 3
     }
   ]
 }

@@ -49,21 +49,25 @@ public class IciclePostProcessor implements StructureProcessor {
         // Place icicle only in air space
         if (structureBlockInfoWorld.state().isAir()) {
 
-            RandomSource random = new WorldgenRandom(new LegacyRandomSource(0L));
-            random.setSeed(structureBlockInfoWorld.pos().asLong() * structureBlockInfoWorld.pos().getY());
-            ChunkAccess centerChunk = level.getChunk(structureBlockInfoWorld.pos());
-            BlockState centerState = centerChunk.getBlockState(structureBlockInfoWorld.pos());
-            BlockPos abovePos = structureBlockInfoWorld.pos().above();
+            RandomSource random = structurePlacementData.getRandom(structureBlockInfoWorld.pos());
+            if (random.nextFloat() >= probability) {
+                return structureBlockInfoWorld;
+            }
+
+            BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
+            mutable.set(structureBlockInfoWorld.pos());
+
+            random.setSeed(mutable.asLong() * mutable.getY());
+            ChunkAccess centerChunk = level.getChunk(mutable);
+            BlockState centerState = centerChunk.getBlockState(mutable);
+            BlockPos abovePos = mutable.above();
             BlockState aboveState = centerChunk.getBlockState(abovePos);
 
-            if (random.nextFloat() < probability &&
-                Block.isFaceFull(aboveState.getCollisionShape(level, abovePos), Direction.DOWN))
-            {
-                BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
+            if (Block.isFaceFull(aboveState.getCollisionShape(level, abovePos), Direction.DOWN)) {
                 int icicleLength = random.nextInt(maxLength);
 
                 for (int i = 0; i <= icicleLength && centerState.isAir(); i++) {
-                    if (maxLength == 0 && random.nextFloat() < 0.8f) {
+                    if (icicleLength == 0 && random.nextFloat() < 0.8f) {
                         level.getChunk(mutable).setBlockState(mutable, Blocks.ICE_CRYSTAL.defaultBlockState().setValue(IceCrystalBlock.FACING, Direction.DOWN), Block.UPDATE_CLIENTS);
                     }
                     else {
@@ -73,8 +77,8 @@ public class IciclePostProcessor implements StructureProcessor {
                                         .setValue(IcicleBlock.TIP_DIRECTION, Direction.DOWN)
                                         .setValue(BlockStateProperties.ATTACHED, i == 0)
                                         .setValue(IcicleBlock.THICKNESS,
-                                                i == 0 ? SpeleothemThickness.BASE :
-                                                (i == icicleLength ? SpeleothemThickness.TIP : SpeleothemThickness.MIDDLE)),
+                                                i == icicleLength ? SpeleothemThickness.TIP :
+                                                (i == 0 ? SpeleothemThickness.BASE : SpeleothemThickness.MIDDLE)),
                                 Block.UPDATE_CLIENTS);
                     }
 
