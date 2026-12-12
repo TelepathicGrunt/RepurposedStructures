@@ -204,8 +204,8 @@ public record NbtDungeon(
             // For all processors that are sensitive to neighboring blocks such as vines.
             // Post processors will place the blocks themselves so we will not do anything with the return of Structure.process
             placementsettings.clearProcessors();
-            Optional<StructureProcessorList> postProcessor = processorListRegistry.getOptional(processor);
-            postProcessor.orElse(processorListRegistry.getValue(emptyKey)).list().forEach(placementsettings::addProcessor); // add all post processors
+            Optional<StructureProcessorList> postProcessorOptional = processorListRegistry.getOptional(postProcessor);
+            postProcessorOptional.orElse(processorListRegistry.getValue(emptyKey)).list().forEach(placementsettings::addProcessor); // add all post processors
             List<StructureTemplate.StructureBlockInfo> list = placementsettings.getRandomPalette(((TemplateAccessor) template.get()).repurposedstructures$getPalettes(), mutable).blocks();
             StructureTemplate.processBlockInfos(level, mutable, mutable, placementsettings, list);
 

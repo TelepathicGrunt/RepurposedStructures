@@ -4,45 +4,6 @@
       "rules": [
         {
           "output_state": {
-            "id": "minecraft:packed_ice"
-          },
-          "input_predicate": {
-            "block": "minecraft:snow_block",
-            "probability": 0.045,
-            "predicate_type": "minecraft:random_block_match"
-          },
-          "location_predicate": {
-            "predicate_type": "minecraft:always_true"
-          }
-        },
-        {
-          "output_state": {
-            "id": "minecraft:ice"
-          },
-          "input_predicate": {
-            "block": "minecraft:snow_block",
-            "probability": 0.045,
-            "predicate_type": "minecraft:random_block_match"
-          },
-          "location_predicate": {
-            "predicate_type": "minecraft:always_true"
-          }
-        },
-        {
-          "output_state": {
-            "id": "minecraft:blue_ice"
-          },
-          "input_predicate": {
-            "block": "minecraft:snow_block",
-            "probability": 0.0075,
-            "predicate_type": "minecraft:random_block_match"
-          },
-          "location_predicate": {
-            "predicate_type": "minecraft:always_true"
-          }
-        },
-        {
-          "output_state": {
             "properties": {
               "layers": "1"
             },
@@ -166,7 +127,7 @@
       "processor_type": "repurposed_structures:spawner_randomizing_processor",
       "rs_spawner_identifier": "repurposed_structures:dungeons/snow",
       "spawner_replacement_block": {
-        "id": "minecraft:snow_block"
+        "id": "minecraft:snow_bricks"
       }
     }
   ]

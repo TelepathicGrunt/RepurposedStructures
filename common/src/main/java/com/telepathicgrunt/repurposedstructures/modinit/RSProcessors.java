@@ -17,6 +17,7 @@ import com.telepathicgrunt.repurposedstructures.world.processors.EndGatewayProce
 import com.telepathicgrunt.repurposedstructures.world.processors.FillEndPortalFrameProcessor;
 import com.telepathicgrunt.repurposedstructures.world.processors.FloodWithWaterProcessor;
 import com.telepathicgrunt.repurposedstructures.world.processors.ForcePlaceMushroomBlocksProcessor;
+import com.telepathicgrunt.repurposedstructures.world.processors.IciclePostProcessor;
 import com.telepathicgrunt.repurposedstructures.world.processors.MineshaftSkyViewProcessor;
 import com.telepathicgrunt.repurposedstructures.world.processors.NoiseReplaceWithPropertiesProcessor;
 import com.telepathicgrunt.repurposedstructures.world.processors.PieceChanceReplaceBlockProcessor;
@@ -67,4 +68,5 @@ public final class RSProcessors {
 
     public static final RegistryEntry<MapCodec<? extends StructureProcessor>> WALL_VINE_POST_PROCESSOR = STRUCTURE_PROCESSOR.register("wall_vine_post_processor", () -> WallVinePostProcessor.CODEC);
     public static final RegistryEntry<MapCodec<? extends StructureProcessor>> CEILING_VINE_POST_PROCESSOR = STRUCTURE_PROCESSOR.register("ceiling_vine_post_processor", () -> CeilingVinePostProcessor.CODEC);
+    public static final RegistryEntry<MapCodec<? extends StructureProcessor>> ICICLE_POST_PROCESSOR = STRUCTURE_PROCESSOR.register("icicle_post_processor", () -> IciclePostProcessor.CODEC);
 }

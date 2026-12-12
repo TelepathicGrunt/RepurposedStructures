@@ -19,7 +19,7 @@
   "max_num_of_loot_blocks": 2,
   "rs_spawner_identifier": "repurposed_structures:dungeons/icy",
   "processors": "repurposed_structures:dungeons/icy",
-  "post_processors": "minecraft:empty",
+  "post_processors": "repurposed_structures:dungeons/icy_post_process",
   "min_air_space": 1,
   "max_air_space": 13,
   "replace_air": false,
