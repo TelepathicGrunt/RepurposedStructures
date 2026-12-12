@@ -3,10 +3,9 @@
 TODO:
 https://minecraft.wiki/w/Java_Edition_26.4
 icy mineshaft block swap
-icy monument block swap
 snowy mineshaft block swap
+icy monument block swap
 Snowy mansion block swap
-snowy outpost block swap
 icy/snowy pyramid, mineshaft, mansion, monument, outpost, dungeon loot table adjustments
 
 ##### Misc:
@@ -21,7 +20,7 @@ Icy Pyramid has a new trap design
 Snowy and Icy Dungeons updated to have new blocks
 
 #### Outposts:
-Icy Outpost updated to have new blocks
+Snowy and Icy Outposts updated to have new blocks
 
 #### Ruins:
 Icy Land Ruins blocks slightly adjusted

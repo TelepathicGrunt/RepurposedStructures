@@ -67,7 +67,7 @@
             "id": "minecraft:sandstone_wall"
           },
           "input_predicate": {
-            "block": "minecraft:red_sandstone_wall",
+            "block": "minecraft:sandstone_wall",
             "predicate_type": "minecraft:block_match"
           },
           "location_predicate": {
@@ -188,6 +188,42 @@
           },
           "input_predicate": {
             "block": "minecraft:oak_fence",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:packed_ice"
+          },
+          "input_predicate": {
+            "block": "minecraft:packed_ice_brick_wall",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:snow_block"
+          },
+          "input_predicate": {
+            "block": "minecraft:snow_brick_wall",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:snow_block"
+          },
+          "input_predicate": {
+            "block": "minecraft:snow_bricks",
             "predicate_type": "minecraft:block_match"
           },
           "location_predicate": {

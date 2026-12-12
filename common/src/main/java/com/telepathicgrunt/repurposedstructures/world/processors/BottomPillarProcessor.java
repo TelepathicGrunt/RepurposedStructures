@@ -51,8 +51,6 @@ public class BottomPillarProcessor implements StructureProcessor {
         if (templateRelativePos.getY() == 0) {
             BlockPos worldPos = structureBlockInfoWorld.pos();
 
-            BlockState replacementState = blockState;
-            BlockState originalReplacementState = blockState;
             BlockPos.MutableBlockPos currentPos = new BlockPos.MutableBlockPos().set(worldPos);
             Optional<Holder.Reference<StructureProcessorList>> structureProcessorList = Optional.empty();
             if(processorList != null && !processorList.equals(EMPTY_RL)) {
@@ -83,8 +81,8 @@ public class BottomPillarProcessor implements StructureProcessor {
             while (skipInitialLayer || currentLayer) {
                 skipInitialLayer = false;
 
-                StructureTemplate.StructureBlockInfo newPillarState1 = new StructureTemplate.StructureBlockInfo(currentPos.subtract(worldPos).offset(referencePos), replacementState, null);
-                StructureTemplate.StructureBlockInfo newPillarState2 = new StructureTemplate.StructureBlockInfo(currentPos.immutable(), replacementState, null);
+                StructureTemplate.StructureBlockInfo newPillarState1 = new StructureTemplate.StructureBlockInfo(currentPos.subtract(worldPos).offset(referencePos), blockState, null);
+                StructureTemplate.StructureBlockInfo newPillarState2 = new StructureTemplate.StructureBlockInfo(currentPos.immutable(), blockState, null);
 
                 if(structureProcessorList.isPresent()) {
                     for(StructureProcessor processor : structureProcessorList.get().value().list()) {
