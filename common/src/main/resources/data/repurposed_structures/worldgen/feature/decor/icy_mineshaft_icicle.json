@@ -1,0 +1,7 @@
+{
+  "attempts": 30,
+  "length": 3,
+  "xz_range": 1,
+  "chanceOfCrystal": 0.7,
+  "type": "repurposed_structures:structure_icicle"
+}

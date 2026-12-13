@@ -4,10 +4,10 @@
       "rules": [
         {
           "output_state": {
-            "id": "minecraft:packed_ice"
+            "id": "minecraft:cave_air"
           },
           "input_predicate": {
-            "block": "minecraft:blue_ice",
+            "block": "minecraft:ice_crystal",
             "probability": 0.7,
             "predicate_type": "minecraft:random_block_match"
           },
@@ -56,7 +56,7 @@
       "processor_type": "repurposed_structures:close_off_fluid_sources_processor",
       "weighted_list_of_replacement_blocks": [
         {
-          "block" : "minecraft:packed_ice",
+          "block" : "minecraft:ice",
           "weight": 1
         }
       ]

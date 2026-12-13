@@ -7,6 +7,8 @@ snowy mineshaft block swap
 icy monument block swap
 Snowy mansion block swap
 icy/snowy pyramid, mineshaft, mansion, monument, outpost, dungeon loot table adjustments
+Add chiseled soulshale to ancient cities loot
+Make ice dungeons spawn in ice caves naturally
 
 ##### Misc:
 Updated to 26.4 MC
@@ -15,6 +17,9 @@ Updated to 26.4 MC
 Snowy and Icy Pyramids updated to have new blocks
 
 Icy Pyramid has a new trap design
+
+#### Mineshafts:
+Icy Mineshafts updated to have new blocks
 
 #### Dungeons:
 Snowy and Icy Dungeons updated to have new blocks

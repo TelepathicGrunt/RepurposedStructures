@@ -15,12 +15,12 @@
             "predicate_type": "repurposed_structures:piece_origin_axis_aligned_linear_pos_rule_test"
           },
           "input_predicate": {
-            "block": "minecraft:ice",
+            "block": "minecraft:brittle_ice",
             "predicate_type": "minecraft:block_match"
           },
           "location_predicate": {
             "phase_to_test_for": "AIR",
-            "invert_condition": false,
+            "invert_condition": true,
             "predicate_type": "repurposed_structures:matter_phase_rule_test"
           }
         }
@@ -76,7 +76,7 @@
       "processor_type": "repurposed_structures:close_off_fluid_sources_processor",
       "weighted_list_of_replacement_blocks": [
         {
-          "block" : "minecraft:packed_ice",
+          "block" : "minecraft:ice",
           "weight": 1
         }
       ]

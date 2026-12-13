@@ -26,6 +26,7 @@ import com.telepathicgrunt.repurposedstructures.world.features.StructureFire;
 import com.telepathicgrunt.repurposedstructures.world.features.StructureFlowers;
 import com.telepathicgrunt.repurposedstructures.world.features.StructureGrass;
 import com.telepathicgrunt.repurposedstructures.world.features.StructureHangingMoss;
+import com.telepathicgrunt.repurposedstructures.world.features.StructureIcicle;
 import com.telepathicgrunt.repurposedstructures.world.features.StructureNetherwart;
 import com.telepathicgrunt.repurposedstructures.world.features.StructurePostProcessConnectiveBlocks;
 import com.telepathicgrunt.repurposedstructures.world.features.StructurePowderSnow;
@@ -61,6 +62,7 @@ public final class RSFeatures {
 	public static final RegistryEntry<MapCodec<? extends Feature>> STRUCTURE_FIRE = FEATURES.register("structure_fire", () -> StructureFire.CODEC);
 	public static final RegistryEntry<MapCodec<? extends Feature>> STRUCTURE_NETHERWART = FEATURES.register("structure_netherwart", () -> StructureNetherwart.CODEC);
 	public static final RegistryEntry<MapCodec<? extends Feature>> STRUCTURE_SEAGRASS = FEATURES.register("structure_seagrass", () -> StructureSeagrass.CODEC);
+	public static final RegistryEntry<MapCodec<? extends Feature>> STRUCTURE_ICICLE = FEATURES.register("structure_icicle", () -> StructureIcicle.CODEC);
 	public static final RegistryEntry<MapCodec<? extends Feature>> STRUCTURE_VINES = FEATURES.register("structure_vines", () -> StructureVine.CODEC);
 	public static final RegistryEntry<MapCodec<? extends Feature>> STRUCTURE_VINES_AND_LEAVES = FEATURES.register("structure_vines_and_leaves", () -> StructureVineAndLeaves.CODEC);
 	public static final RegistryEntry<MapCodec<? extends Feature>> STRUCTURE_HANGING_MOSS = FEATURES.register("structure_hanging_moss", () -> StructureHangingMoss.CODEC);

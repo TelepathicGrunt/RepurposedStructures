@@ -13,7 +13,7 @@ newBiome = ""
 string_blacklist = []
 conversion_partial_dict = {
 }
-conversion_exact_dict = {
+conversion_exact_dict = { 
 }
 #-------------------------------------------------------------------------------------------
 
@@ -73,6 +73,16 @@ def traverse_dicts(nbt_list):
             #nbt_list[key] = property_replacer(key, nbt_list[key], "waterlogged", "true", "false")
             #nbt_list[key] = property_replacer(key, nbt_list[key], "waterlogged", "false", "true")
             #nbt_list[key] = property_replacer(key, nbt_list[key], "joint", "rollable", "aligned")
+
+            #nbt_list[key] = property_replacer(key, nbt_list[key], "east", "low", "none")
+            #nbt_list[key] = property_replacer(key, nbt_list[key], "east", "tall", "none")
+            #nbt_list[key] = property_replacer(key, nbt_list[key], "west", "low", "none")
+            #nbt_list[key] = property_replacer(key, nbt_list[key], "west", "tall", "none")
+            #nbt_list[key] = property_replacer(key, nbt_list[key], "north", "low", "none")
+            #nbt_list[key] = property_replacer(key, nbt_list[key], "north", "tall", "none")
+            #nbt_list[key] = property_replacer(key, nbt_list[key], "south", "low", "none")
+            #nbt_list[key] = property_replacer(key, nbt_list[key], "south", "tall", "none")
+            #nbt_list[key] = property_replacer(key, nbt_list[key], "up", "false", "true")
 
 
     elif isinstance(nbt_list, nbt.List) or isinstance(nbt_list, nbt.Compound):

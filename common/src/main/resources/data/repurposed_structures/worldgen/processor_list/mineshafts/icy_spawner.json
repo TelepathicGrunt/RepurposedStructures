@@ -42,7 +42,7 @@
             "id": "minecraft:cave_air"
           },
           "input_predicate": {
-            "block": "minecraft:blue_ice",
+            "block": "minecraft:ice_crystal",
             "probability": 0.9,
             "predicate_type": "minecraft:random_block_match"
           },
@@ -83,19 +83,6 @@
         },
         {
           "output_state": {
-            "id": "minecraft:ice"
-          },
-          "input_predicate": {
-            "block": "minecraft:blue_ice",
-            "probability": 0.95,
-            "predicate_type": "minecraft:random_block_match"
-          },
-          "location_predicate": {
-            "predicate_type": "minecraft:always_true"
-          }
-        },
-        {
-          "output_state": {
             "id": "minecraft:packed_ice"
           },
           "position_predicate": {
@@ -107,12 +94,12 @@
             "predicate_type": "repurposed_structures:piece_origin_axis_aligned_linear_pos_rule_test"
           },
           "input_predicate": {
-            "block": "minecraft:ice",
+            "block": "minecraft:brittle_ice",
             "predicate_type": "minecraft:block_match"
           },
           "location_predicate": {
             "phase_to_test_for": "AIR",
-            "invert_condition": false,
+            "invert_condition": true,
             "predicate_type": "repurposed_structures:matter_phase_rule_test"
           }
         }
@@ -140,19 +127,6 @@
             "phase_to_test_for": "AIR_RAIL_OR_CHAIN",
             "invert_condition": false,
             "predicate_type": "repurposed_structures:matter_phase_rule_test"
-          }
-        },
-        {
-          "output_state": {
-            "id": "minecraft:structure_void"
-          },
-          "input_predicate": {
-            "block": "minecraft:ice",
-            "probability": 0.8,
-            "predicate_type": "minecraft:random_block_match"
-          },
-          "location_predicate": {
-            "predicate_type": "minecraft:always_true"
           }
         },
         {
@@ -195,7 +169,7 @@
       "processor_type": "repurposed_structures:close_off_fluid_sources_processor",
       "weighted_list_of_replacement_blocks": [
         {
-          "block" : "minecraft:packed_ice",
+          "block" : "minecraft:ice",
           "weight": 1
         }
       ]
