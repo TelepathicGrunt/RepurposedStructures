@@ -5,7 +5,7 @@
       "weight": 1,
       "element": {
         "location": "repurposed_structures:mansions/snowy/1x1_a1",
-        "processors": "minecraft:empty",
+        "processors": "repurposed_structures:mansions/snowy/main",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -14,7 +14,7 @@
       "weight": 1,
       "element": {
         "location": "repurposed_structures:mansions/snowy/1x1_a2",
-        "processors": "minecraft:empty",
+        "processors": "repurposed_structures:mansions/snowy/main",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -23,7 +23,7 @@
       "weight": 1,
       "element": {
         "location": "repurposed_structures:mansions/snowy/1x1_a3",
-        "processors": "minecraft:empty",
+        "processors": "repurposed_structures:mansions/snowy/main",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -32,7 +32,7 @@
       "weight": 1,
       "element": {
         "location": "repurposed_structures:mansions/snowy/1x1_a4",
-        "processors": "minecraft:empty",
+        "processors": "repurposed_structures:mansions/snowy/main",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -41,7 +41,7 @@
       "weight": 1,
       "element": {
         "location": "repurposed_structures:mansions/snowy/1x1_a5",
-        "processors": "minecraft:empty",
+        "processors": "repurposed_structures:mansions/snowy/main",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }

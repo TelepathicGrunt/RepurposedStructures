@@ -140,7 +140,11 @@
       "processor_type": "minecraft:rule"
     },
     {
-      "processor_type": "repurposed_structures:force_place_mushroom_blocks_processor"
+      "processor_type": "repurposed_structures:force_place_blocks_processor",
+      "force_place_blocks":[
+        "minecraft:red_mushroom",
+        "minecraft:brown_mushroom"
+      ]
     },
     {
       "processor_type": "repurposed_structures:bottom_pillar_processor",

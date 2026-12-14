@@ -16,7 +16,7 @@ import com.telepathicgrunt.repurposedstructures.world.processors.CoralAliveDeadP
 import com.telepathicgrunt.repurposedstructures.world.processors.EndGatewayProcessor;
 import com.telepathicgrunt.repurposedstructures.world.processors.FillEndPortalFrameProcessor;
 import com.telepathicgrunt.repurposedstructures.world.processors.FloodWithWaterProcessor;
-import com.telepathicgrunt.repurposedstructures.world.processors.ForcePlaceMushroomBlocksProcessor;
+import com.telepathicgrunt.repurposedstructures.world.processors.ForcePlaceBlocksProcessor;
 import com.telepathicgrunt.repurposedstructures.world.processors.IciclePostProcessor;
 import com.telepathicgrunt.repurposedstructures.world.processors.MineshaftSkyViewProcessor;
 import com.telepathicgrunt.repurposedstructures.world.processors.NoiseReplaceWithPropertiesProcessor;
@@ -59,7 +59,7 @@ public final class RSProcessors {
     public static final RegistryEntry<MapCodec<? extends StructureProcessor>> NOISE_REPLACE_WITH_PROPERTIES_PROCESSOR = STRUCTURE_PROCESSOR.register("noise_replace_with_properties_processor", () -> NoiseReplaceWithPropertiesProcessor.CODEC);
     public static final RegistryEntry<MapCodec<? extends StructureProcessor>> WATERLOGGING_WHEN_REPLACING_WATER_PROCESSOR = STRUCTURE_PROCESSOR.register("waterlogging_when_replacing_water_processor", () -> WaterlogWhenReplacingWaterProcessor.CODEC);
     public static final RegistryEntry<MapCodec<? extends StructureProcessor>> SUPER_GRAVITY_PROCESSOR = STRUCTURE_PROCESSOR.register("super_gravity_processor", () -> SuperGravityProcessor.CODEC);
-    public static final RegistryEntry<MapCodec<? extends StructureProcessor>> FORCE_PLACE_MUSHROOM_BLOCKS_PROCESSOR = STRUCTURE_PROCESSOR.register("force_place_mushroom_blocks_processor", () -> ForcePlaceMushroomBlocksProcessor.CODEC);
+    public static final RegistryEntry<MapCodec<? extends StructureProcessor>> FORCE_PLACE_BLOCKS_PROCESSOR = STRUCTURE_PROCESSOR.register("force_place_blocks_processor", () -> ForcePlaceBlocksProcessor.CODEC);
     public static final RegistryEntry<MapCodec<? extends StructureProcessor>> CORAL_ALIVE_DEAD_PROCESSOR = STRUCTURE_PROCESSOR.register("coral_alive_dead_processor", () -> CoralAliveDeadProcessor.CODEC);
     public static final RegistryEntry<MapCodec<? extends StructureProcessor>> PIECE_CHANCE_REPLACE_BLOCK_PROCESSOR = STRUCTURE_PROCESSOR.register("piece_chance_replace_block_processor", () -> PieceChanceReplaceBlockProcessor.CODEC);
 

@@ -5,7 +5,7 @@
       "weight": 1,
       "element": {
         "location": "repurposed_structures:mansions/snowy/indoors_door_1",
-        "processors": "minecraft:empty",
+        "processors": "repurposed_structures:mansions/snowy/main",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }

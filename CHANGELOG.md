@@ -2,8 +2,6 @@
 
 TODO:
 https://minecraft.wiki/w/Java_Edition_26.4
-icy mineshaft block swap
-snowy mineshaft block swap
 icy monument block swap
 Snowy mansion block swap
 icy/snowy pyramid, mineshaft, mansion, monument, outpost, dungeon loot table adjustments
@@ -17,6 +15,13 @@ Updated to 26.4 MC
 Snowy and Icy Pyramids updated to have new blocks
 
 Icy Pyramid has a new trap design
+
+#### Mansions:
+Snowy Mansions updated to have new blocks
+
+Savanna and Desert Mansion outside pieces adjusted slightly
+
+Fixed issue where Mansion blocks could get waterlogged
 
 #### Mineshafts:
 Icy Mineshafts updated to have new blocks

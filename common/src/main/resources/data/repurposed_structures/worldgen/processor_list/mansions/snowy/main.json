@@ -1,0 +1,28 @@
+{
+  "processors": [
+    {
+      "rules": [
+        {
+          "output_state": {
+            "id": "minecraft:air"
+          },
+          "input_predicate": {
+            "block": "minecraft:ice_crystal",
+            "probability": 0.95,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        }
+      ],
+      "processor_type": "minecraft:rule"
+    },
+    {
+      "processor_type": "repurposed_structures:force_place_blocks_processor",
+      "force_place_blocks":[
+        "minecraft:ice_crystal"
+      ]
+    }
+  ]
+}
