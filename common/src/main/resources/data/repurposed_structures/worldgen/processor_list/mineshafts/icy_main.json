@@ -155,6 +155,97 @@
             "block": "minecraft:iron_chain",
             "predicate_type": "minecraft:block_match"
           }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:ice"
+          },
+          "input_predicate": {
+            "block": "minecraft:brittle_ice",
+            "probability": 0.7,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        }
+      ],
+      "processor_type": "minecraft:rule"
+    },
+    {
+      "rules": [
+        {
+          "output_state": {
+            "id": "minecraft:brittle_ice",
+            "properties": {
+              "age": "1"
+            }
+          },
+          "input_predicate": {
+            "probability": 0.2,
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:brittle_ice",
+              "properties": {
+                "age": "0"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        }
+      ],
+      "processor_type": "minecraft:rule"
+    },
+    {
+      "rules": [
+        {
+          "output_state": {
+            "id": "minecraft:brittle_ice",
+            "properties": {
+              "age": "2"
+            }
+          },
+          "input_predicate": {
+            "probability": 0.2,
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:brittle_ice",
+              "properties": {
+                "age": "0"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        }
+      ],
+      "processor_type": "minecraft:rule"
+    },
+    {
+      "rules": [
+        {
+          "output_state": {
+            "id": "minecraft:brittle_ice",
+            "properties": {
+              "age": "3"
+            }
+          },
+          "input_predicate": {
+            "probability": 0.2,
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:brittle_ice",
+              "properties": {
+                "age": "0"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
         }
       ],
       "processor_type": "minecraft:rule"
