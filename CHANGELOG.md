@@ -14,6 +14,8 @@ Icy Pyramid has a new trap design
 #### Mansions:
 Snowy Mansions updated to have new blocks
 
+All RS Mansions loot tables adjusted to have music discs whose color matches the mansion's biome better
+
 Adjusted outside pieces slightly for all RS mansions
 
 Fixed issue where Mansion blocks could get waterlogged
