@@ -1,7 +1,7 @@
 ### **(V.7.9.0 Changes) (26.4 Minecraft)**
 
 ##### Misc:
-Updated to 26.4 MC
+Updated to 26.4 MC. 
 
 #### Pyramids:
 Snowy and Icy Pyramids updated to have new blocks
@@ -50,3 +50,8 @@ Icy Land Ruins blocks slightly adjusted
 
 #### Igloos:
 All RS Igloo loot table has a chance of a specific music disc
+
+#### Note:
+RS Structure NBTs are not ran through DataFixerUpper ahead of time so the NBTs will be updated by MC at runtime.
+Extremely tiny impact to performance when loading a structure piece to memory for first time.
+Will try and fix my datagen soon(tm) so pieces are updated in the mod jar and won't need runtime DataFixerUpper.
