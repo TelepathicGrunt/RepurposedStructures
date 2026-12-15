@@ -1,5 +1,3 @@
-TODO: update CF and Modrinth images for new icy/snowy structure looks
-
 ### **(V.7.9.1 Changes) (26.4 Minecraft)**
 
 #### Monuments:
