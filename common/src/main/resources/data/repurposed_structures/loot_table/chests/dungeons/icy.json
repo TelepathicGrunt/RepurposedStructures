@@ -25,12 +25,12 @@
           "weight": 2
         },
         {
-          "name": "minecraft:music_disc_strad",
+          "name": "minecraft:music_disc_wait",
           "type": "minecraft:item",
           "weight": 5
         },
         {
-          "name": "minecraft:music_disc_wait",
+          "name": "minecraft:music_disc_flurry",
           "type": "minecraft:item",
           "weight": 25
         },
@@ -160,12 +160,12 @@
             },
             {
               "type": "minecraft:set_potion",
-              "id": "minecraft:long_slowness"
+              "id": "minecraft:freezing"
             }
           ]
         },
         {
-          "name": "minecraft:tipped_arrow",
+          "name": "minecraft:ice_ball",
           "type": "minecraft:item",
           "weight": 9,
           "modifier": [
@@ -176,10 +176,6 @@
                 "max": 4.0,
                 "type": "minecraft:uniform"
               }
-            },
-            {
-              "type": "minecraft:set_potion",
-              "id": "minecraft:strong_slowness"
             }
           ]
         },

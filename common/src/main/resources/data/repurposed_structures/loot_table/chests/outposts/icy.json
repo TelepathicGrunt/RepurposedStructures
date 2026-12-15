@@ -69,12 +69,28 @@
         {
           "name": "minecraft:blue_ice",
           "type": "minecraft:item",
+          "weight": 1,
           "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "min": 2.0,
                 "max": 3.0,
+                "type": "minecraft:uniform"
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:ice_ball",
+          "type": "minecraft:item",
+          "weight": 3,
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "min": 2.0,
+                "max": 4.0,
                 "type": "minecraft:uniform"
               }
             }

@@ -77,7 +77,7 @@
       },
       "entries": [
         {
-          "name": "minecraft:snow_block",
+          "name": "minecraft:snow_bricks",
           "type": "minecraft:item",
           "modifier": [
             {

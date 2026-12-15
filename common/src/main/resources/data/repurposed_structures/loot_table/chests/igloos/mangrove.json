@@ -105,6 +105,19 @@
     },
     {
       "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.3
+      },
+      "entries": [
+        {
+          "name": "minecraft:music_disc_ward",
+          "type": "minecraft:item"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:loot_table",

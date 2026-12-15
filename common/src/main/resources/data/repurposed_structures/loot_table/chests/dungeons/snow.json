@@ -30,7 +30,7 @@
           "weight": 25
         },
         {
-          "name": "minecraft:music_disc_wait",
+          "name": "minecraft:music_disc_flurry",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -284,7 +284,7 @@
           ]
         },
         {
-          "name": "minecraft:ice",
+          "name": "minecraft:snow_bricks",
           "type": "minecraft:item",
           "weight": 10,
           "modifier": [

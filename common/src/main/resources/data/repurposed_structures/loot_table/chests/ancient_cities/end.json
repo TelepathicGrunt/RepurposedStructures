@@ -211,6 +211,11 @@
           ]
         },
         {
+          "type": "minecraft:item",
+          "name": "minecraft:chiseled_soulshale",
+          "weight": 3
+        },
+        {
           "name": "minecraft:disc_fragment_5",
           "type": "minecraft:item",
           "weight": 4,

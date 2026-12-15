@@ -1,10 +1,6 @@
 ### **(V.7.9.0 Changes) (26.4 Minecraft)**
 
 TODO:
-https://minecraft.wiki/w/Java_Edition_26.4
-icy monument block swap
-icy/snowy pyramid, mineshaft, mansion, monument, outpost, dungeon loot table adjustments
-Add chiseled soulshale to ancient cities loot
 Make ice dungeons spawn in ice caves naturally
 
 ##### Misc:
@@ -29,6 +25,8 @@ Fixed Icy Mineshafts able to have too many or too little spawners
 
 Icy Mineshaft spawners can have Frostbite mob
 
+Icy Mineshaft loot tables adjusted
+
 #### Monuments:
 Icy Monuments updated to have new blocks
 
@@ -39,8 +37,15 @@ Snowy and Icy Dungeons updated to have new blocks
 
 Snowy and Icy Dungeons spawners can have Frostbite mob
 
+Snowy and Icy Dungeons loot tables adjusted
+
 #### Outposts:
 Snowy and Icy Outposts updated to have new blocks
 
+Snowy and Icy Outposts loot tables adjusted
+
 #### Ruins:
 Icy Land Ruins blocks slightly adjusted
+
+#### Igloos:
+All RS Igloo loot table has a chance of a specific music disc

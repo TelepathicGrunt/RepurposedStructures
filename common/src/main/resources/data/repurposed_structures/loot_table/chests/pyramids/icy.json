@@ -85,7 +85,7 @@
           ]
         },
         {
-          "name": "minecraft:blue_ice",
+          "name": "minecraft:ice_ball",
           "type": "minecraft:item",
           "weight": 15,
           "modifier": [

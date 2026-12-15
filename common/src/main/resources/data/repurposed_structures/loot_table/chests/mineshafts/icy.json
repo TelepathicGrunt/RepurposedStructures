@@ -169,7 +169,7 @@
             },
             {
               "type": "minecraft:set_potion",
-              "id": "minecraft:long_slowness"
+              "id": "minecraft:freezing"
             }
           ]
         },
@@ -206,7 +206,7 @@
         {
           "name": "minecraft:blue_ice",
           "type": "minecraft:item",
-          "weight": 5,
+          "weight": 3,
           "modifier": [
             {
               "type": "minecraft:set_count",
@@ -221,7 +221,7 @@
         {
           "name": "minecraft:packed_ice",
           "type": "minecraft:item",
-          "weight": 7,
+          "weight": 4,
           "modifier": [
             {
               "type": "minecraft:set_count",
@@ -235,6 +235,21 @@
         },
         {
           "name": "minecraft:ice",
+          "type": "minecraft:item",
+          "weight": 5,
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "min": 2.0,
+                "max": 6.0,
+                "type": "minecraft:uniform"
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:ice_ball",
           "type": "minecraft:item",
           "weight": 10,
           "modifier": [
