@@ -2,6 +2,9 @@ TODO: update CF and Modrinth images for new icy/snowy structure looks
 
 ### **(V.7.9.1 Changes) (26.4 Minecraft)**
 
+#### Monuments:
+Icy Monuments outside pattern's blocks changed to look nicer
+
 ##### Misc:
 Updated RS NBT files so DataFixerUpper does not need to run for them at runtime.
 
