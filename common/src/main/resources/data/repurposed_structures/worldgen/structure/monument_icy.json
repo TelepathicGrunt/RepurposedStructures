@@ -12,7 +12,16 @@
       "spawns": [
         {
           "type": "minecraft:stray",
-          "weight": 40,
+          "weight": 25,
+          "count": {
+            "type": "minecraft:uniform",
+            "min_inclusive": 1,
+            "max_inclusive": 3
+          }
+        },
+        {
+          "type": "minecraft:frostbite",
+          "weight": 25,
           "count": {
             "type": "minecraft:uniform",
             "min_inclusive": 1,

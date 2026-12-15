@@ -14,6 +14,22 @@ string_blacklist = []
 conversion_partial_dict = {
 }
 conversion_exact_dict = { 
+    "minecraft:air":                           "minecraft:air",
+    "minecraft:blue_ice":                      "minecraft:packed_ice",
+    "minecraft:blue_stained_glass":            "minecraft:blue_stained_glass",
+    "minecraft:blue_terracotta":               "minecraft:blue_terracotta",
+    "minecraft:chest":                         "minecraft:chest",
+    "minecraft:cyan_terracotta":               "minecraft:cyan_terracotta",
+    "minecraft:ice":                           "minecraft:ice",
+    "minecraft:lapis_block":                   "minecraft:lapis_block",
+    "minecraft:light_blue_concrete":           "minecraft:blue_ice",
+    "minecraft:light_blue_glazed_terracotta":  "minecraft:light_blue_glazed_terracotta",
+    "minecraft:light_blue_stained_glass":      "minecraft:light_blue_stained_glass",
+    "minecraft:light_blue_terracotta":         "minecraft:chiseled_packed_ice",
+    "minecraft:packed_ice":                    "minecraft:packed_ice_bricks",
+    "minecraft:red_stained_glass":             "minecraft:red_stained_glass",
+    "minecraft:soul_lantern":                  "minecraft:soul_lantern",
+    "minecraft:water":                         "minecraft:water",
 }
 #-------------------------------------------------------------------------------------------
 

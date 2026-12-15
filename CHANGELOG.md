@@ -25,8 +25,19 @@ Fixed issue where Mansion blocks could get waterlogged
 #### Mineshafts:
 Icy Mineshafts updated to have new blocks
 
+Fixed Icy Mineshafts able to have too many or too little spawners
+
+Icy Mineshaft spawners can have Frostbite mob
+
+#### Monuments:
+Icy Monuments updated to have new blocks
+
+Icy Monuments can spawn Frostbite mob over time
+
 #### Dungeons:
 Snowy and Icy Dungeons updated to have new blocks
+
+Snowy and Icy Dungeons spawners can have Frostbite mob
 
 #### Outposts:
 Snowy and Icy Outposts updated to have new blocks
