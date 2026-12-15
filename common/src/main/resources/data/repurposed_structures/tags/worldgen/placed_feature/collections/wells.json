@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "repurposed_structures:wells/badlands",
+    "repurposed_structures:wells/cherry",
+    "repurposed_structures:wells/forest",
+    "repurposed_structures:wells/mossy_stone",
+    "repurposed_structures:wells/mushroom",
+    "repurposed_structures:wells/nether",
+    "repurposed_structures:wells/snow"
+  ]
+}

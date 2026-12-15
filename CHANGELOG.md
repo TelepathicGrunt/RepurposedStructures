@@ -1,8 +1,5 @@
 ### **(V.7.9.0 Changes) (26.4 Minecraft)**
 
-TODO:
-Make ice dungeons spawn in ice caves naturally
-
 ##### Misc:
 Updated to 26.4 MC
 
@@ -40,6 +37,8 @@ Snowy and Icy Dungeons updated to have new blocks
 Snowy and Icy Dungeons spawners can have Frostbite mob
 
 Snowy and Icy Dungeons loot tables adjusted
+
+Icy Dungeons can spawn in Ice Caves now regardless of surface biome above
 
 #### Outposts:
 Snowy and Icy Outposts updated to have new blocks

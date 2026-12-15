@@ -1,8 +1,10 @@
 {
   "replace": false,
   "values": [
-    "minecraft:dripstone_caves",
     "minecraft:lush_caves",
+    "minecraft:dripstone_caves",
+    "minecraft:sulfur_caves",
+    "minecraft:ice_caves",
     "minecraft:deep_dark",
     {
       "id": "#c:is_caves",

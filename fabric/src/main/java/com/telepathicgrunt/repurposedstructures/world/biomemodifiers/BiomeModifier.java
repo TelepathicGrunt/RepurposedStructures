@@ -20,6 +20,7 @@ public class BiomeModifier {
         addToBiome("dungeons/desert", GenerationStep.Decoration.UNDERGROUND_STRUCTURES);
         addToBiome("dungeons/end", GenerationStep.Decoration.UNDERGROUND_STRUCTURES);
         addToBiome("dungeons/icy", GenerationStep.Decoration.UNDERGROUND_STRUCTURES);
+        addToBiome("dungeons/icy_for_ice_caves", GenerationStep.Decoration.UNDERGROUND_STRUCTURES);
         addToBiome("dungeons/jungle", GenerationStep.Decoration.UNDERGROUND_STRUCTURES);
         addToBiome("dungeons/mushroom", GenerationStep.Decoration.UNDERGROUND_STRUCTURES);
         addToBiome("dungeons/nether", GenerationStep.Decoration.UNDERGROUND_STRUCTURES);

@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "repurposed_structures:dungeons/badlands",
+    "repurposed_structures:dungeons/dark_forest",
+    "repurposed_structures:dungeons/deep",
+    "repurposed_structures:dungeons/desert",
+    "repurposed_structures:dungeons/end",
+    "repurposed_structures:dungeons/icy",
+    "repurposed_structures:dungeons/jungle",
+    "repurposed_structures:dungeons/dark_forest",
+    "repurposed_structures:dungeons/mushroom",
+    "repurposed_structures:dungeons/nether",
+    "repurposed_structures:dungeons/ocean_cold",
+    "repurposed_structures:dungeons/ocean_frozen",
+    "repurposed_structures:dungeons/ocean_lukewarm",
+    "repurposed_structures:dungeons/ocean_neutral",
+    "repurposed_structures:dungeons/ocean_warm",
+    "repurposed_structures:dungeons/snow",
+    "repurposed_structures:dungeons/swamp"
+  ]
+}

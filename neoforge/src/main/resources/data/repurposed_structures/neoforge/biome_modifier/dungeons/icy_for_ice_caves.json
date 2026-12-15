@@ -1,0 +1,6 @@
+{
+  "type": "repurposed_structures:additions_modifier",
+  "biomes": "#repurposed_structures:has_structure/dungeons/icy_for_ice_caves",
+  "feature": "repurposed_structures:dungeons/icy_for_ice_caves",
+  "step": "underground_structures"
+}
