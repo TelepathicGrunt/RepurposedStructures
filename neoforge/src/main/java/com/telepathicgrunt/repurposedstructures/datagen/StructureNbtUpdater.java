@@ -43,11 +43,17 @@ public class StructureNbtUpdater implements DataProvider {
     @Override
     public @NotNull CompletableFuture<?> run(@Nonnull CachedOutput cache) {
         try {
-            for (var entry : resources.listResources(basePath, $ -> true).entrySet()) {
+            Class<? extends DataFixer> fixerClass = DataFixers.getDataFixer().getClass();
+            if (!fixerClass.equals(DataFixerUpper.class)) {
+                throw new RuntimeException("Structures are not up to date, but unknown data fixer is in use: " + fixerClass.getName());
+            }
+
+            for (var entry : resources.listResources(basePath, _ -> true).entrySet()) {
                 if (entry.getKey().getNamespace().equals(modid)) {
                     process(entry.getKey(), entry.getValue(), cache);
                 }
             }
+
             return CompletableFuture.completedFuture(null);
         }
         catch (IOException x) {
@@ -60,10 +66,6 @@ public class StructureNbtUpdater implements DataProvider {
         CompoundTag converted = updateNBT(inputNBT);
         if (!converted.equals(inputNBT)) {
             RepurposedStructures.LOGGER.info("Found outdated NBT file: {}", loc);
-            Class<? extends DataFixer> fixerClass = DataFixers.getDataFixer().getClass();
-            if (!fixerClass.equals(DataFixerUpper.class)) {
-                throw new RuntimeException("Structures are not up to date, but unknown data fixer is in use: " + fixerClass.getName());
-            }
             writeNBTTo(loc, converted, cache);
         }
     }
@@ -73,15 +75,14 @@ public class StructureNbtUpdater implements DataProvider {
         NbtIo.writeCompressed(data, bytearrayoutputstream);
         byte[] bytes = bytearrayoutputstream.toByteArray();
         Path outputPath = output.getOutputFolder().resolve("data/" + loc.getNamespace() + "/" + loc.getPath());
-        cache.writeIfNeeded(outputPath, bytes, Hashing.sha1().hashBytes(bytes));
+        cache.writeIfNeeded(outputPath, bytes, Hashing.goodFastHash(128).hashBytes(bytes));
     }
 
     private static CompoundTag updateNBT(CompoundTag nbt) {
         final CompoundTag updatedNBT = DataFixTypes.STRUCTURE.updateToCurrentVersion(
             DataFixers.getDataFixer(), nbt, nbt.getIntOr("DataVersion", 0)
         );
-        StructureTemplate template = new StructureTemplate();
-        template.load(BuiltInRegistries.BLOCK, updatedNBT);
+        StructureTemplate template = StructureTemplate.load(BuiltInRegistries.BLOCK, updatedNBT);
         return template.save(new CompoundTag());
     }
 

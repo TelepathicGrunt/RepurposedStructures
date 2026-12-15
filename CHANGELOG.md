@@ -1,3 +1,11 @@
+TODO: update CF and Modrinth images for new icy/snowy structure looks
+
+### **(V.7.9.1 Changes) (26.4 Minecraft)**
+
+##### Misc:
+Updated RS NBT files so DataFixerUpper does not need to run for them at runtime.
+
+
 ### **(V.7.9.0 Changes) (26.4 Minecraft)**
 
 ##### Misc:
