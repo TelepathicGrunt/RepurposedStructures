@@ -1,4 +1,4 @@
-### **(V.7.9.1 Changes) (26.4 Minecraft)**
+### **(V.7.9.1 Changes) (26.4 Minecraft) (Config Datapack Updated)**
 
 #### Monuments:
 Icy Monuments outside pattern's blocks changed to look nicer
@@ -7,7 +7,7 @@ Icy Monuments outside pattern's blocks changed to look nicer
 Updated RS NBT files so DataFixerUpper does not need to run for them at runtime.
 
 
-### **(V.7.9.0 Changes) (26.4 Minecraft)**
+### **(V.7.9.0 Changes) (26.4 Minecraft) (Config Datapack Updated)**
 
 ##### Misc:
 Updated to 26.4 MC. 
