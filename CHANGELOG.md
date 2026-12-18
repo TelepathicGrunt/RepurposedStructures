@@ -1,3 +1,9 @@
+### **(V.7.9.2 Changes) (26.4 Minecraft)**
+
+#### Misc:
+Fixed crash in Nether and End due to terrain checks null errors
+
+
 ### **(V.7.9.1 Changes) (26.4 Minecraft) (Config Datapack Updated)**
 
 #### Monuments:

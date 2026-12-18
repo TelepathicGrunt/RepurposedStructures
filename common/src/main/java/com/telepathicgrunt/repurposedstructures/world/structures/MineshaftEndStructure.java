@@ -136,14 +136,14 @@ public class MineshaftEndStructure extends Structure {
             BlockState state = columnOfBlocks.getBlock(currentPos.getY());
 
             // Detects top of island
-            if(!state.isAir() && !isInIsland) {
+            if(state != NoiseColumn.AIR && !isInIsland) {
                 isInIsland = true;
                 int topIslandY = Math.min(currentPos.getY(), islandTopBottomThickness.getX());
                 islandTopBottomThickness.set(topIslandY, islandTopBottomThickness.getY(), islandTopBottomThickness.getZ());
             }
 
             // Detects bottom of island or land
-            else if((state.isAir() && isInIsland) || currentPos.getY() == minY) {
+            else if((state == NoiseColumn.AIR && isInIsland) || currentPos.getY() == minY) {
                 int bottomIslandY = Math.max(currentPos.getY(), islandTopBottomThickness.getY());
                 islandTopBottomThickness.set(islandTopBottomThickness.getX(), bottomIslandY, islandTopBottomThickness.getZ());
                 break;

@@ -94,7 +94,7 @@ public class ShipwreckNetherStructure extends GenericJigsawStructure {
                 for(int yOffset = 0; yOffset <= 30; yOffset += 5) {
                     mutable.set(blockPos).move(xOffset, yOffset, zOffset);
                     BlockState state = blockView.getBlock(mutable.getY());
-                    if (!state.isAir() && state.getFluidState().isEmpty()) {
+                    if (state == NoiseColumn.SOLID) {
                         return false;
                     }
                 }

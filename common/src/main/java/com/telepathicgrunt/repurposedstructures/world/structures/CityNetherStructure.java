@@ -101,7 +101,7 @@ public class CityNetherStructure extends GenericJigsawStructure {
 
                 while(mutable.getY() < maxHeight) {
                     BlockState state = blockView.getBlock(mutable.getY());
-                    if(!state.isAir()) {
+                    if(state != NoiseColumn.AIR) {
                         return false;
                     }
                     mutable.move(Direction.UP);

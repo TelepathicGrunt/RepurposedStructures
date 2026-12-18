@@ -161,11 +161,11 @@ public final class GeneralUtils {
         BlockState currentBlockstate;
         while (mutable.getY() > chunkGenerator.getSeaLevel()) {
             currentBlockstate = blockView.getBlock(mutable.getY());
-            if (!currentBlockstate.canOcclude()) {
+            if (currentBlockstate != NoiseColumn.SOLID) {
                 mutable.move(Direction.DOWN);
                 continue;
             }
-            else if (blockView.getBlock(mutable.getY() + 3).isAir() && (canBeOnLiquid ? !currentBlockstate.isAir() : currentBlockstate.canOcclude())) {
+            else if (blockView.getBlock(mutable.getY() + 3) == NoiseColumn.AIR && (!canBeOnLiquid || currentBlockstate != NoiseColumn.AIR)) {
                 return mutable;
             }
             mutable.move(Direction.DOWN);
@@ -181,9 +181,9 @@ public final class GeneralUtils {
         BlockState currentBlockstate = blockView.getBlock(mutable.getY());
         while (mutable.getY() <= getMaxTerrainLimit(chunkGenerator) - 40) {
 
-            if((canBeOnLiquid ? !currentBlockstate.isAir() : currentBlockstate.canOcclude()) &&
-                    blockView.getBlock(mutable.getY() + 1).isAir() &&
-                    blockView.getBlock(mutable.getY() + 5).isAir())
+            if((canBeOnLiquid ? currentBlockstate != NoiseColumn.AIR : currentBlockstate == NoiseColumn.SOLID) &&
+                    blockView.getBlock(mutable.getY() + 1) == NoiseColumn.AIR &&
+                    blockView.getBlock(mutable.getY() + 5) == NoiseColumn.AIR)
             {
                 mutable.move(Direction.UP);
                 return mutable;

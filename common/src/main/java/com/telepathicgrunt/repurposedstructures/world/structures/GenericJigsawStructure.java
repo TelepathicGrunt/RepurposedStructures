@@ -157,7 +157,7 @@ public class GenericJigsawStructure extends Structure {
                 if (topBlock == NoiseColumn.SOLID) {
                     break;
                 }
-                else if (!topBlock.getFluidState().isEmpty()) {
+                else if (topBlock != NoiseColumn.AIR) {
                     return false;
                 }
             }
